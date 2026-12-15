@@ -1,0 +1,171 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Ultra Brest Elite · Courir ou Mourir</title>
+<style>
+  :root {
+    --accent: #00a6a6;
+    --accent-dark: #007878;
+    --ink: #1c2530;
+    --bg: #f6fbfb;
+    --muted: #5b7078;
+    --radius: 14px;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body { font-family: Inter, system-ui, -apple-system, sans-serif; color: var(--ink); background: var(--bg); line-height: 1.6; }
+
+  header { position: sticky; top: 0; z-index: 10; background: rgba(255,255,255,.93); backdrop-filter: blur(8px); border-bottom: 1px solid #dceeee; }
+  .nav { max-width: 1100px; margin: auto; display: flex; align-items: center; justify-content: space-between; padding: 12px 24px; }
+  .logo { display: flex; align-items: center; gap: 10px; font-weight: 800; font-size: 1.1rem; color: var(--accent-dark); }
+  .logo svg { width: 40px; height: 40px; }
+  .logo small { display: block; font-size: .68rem; font-weight: 700; color: var(--muted); letter-spacing: 1.5px; }
+  nav ul { display: flex; gap: 22px; list-style: none; }
+  nav a { text-decoration: none; color: var(--muted); font-weight: 600; font-size: .95rem; }
+  nav a:hover { color: var(--accent); }
+
+  .hero { background: linear-gradient(160deg, var(--ink) 0%, #0e3d40 55%, var(--accent-dark) 100%); color: #fff; padding: 110px 24px 140px; text-align: center; position: relative; overflow: hidden; }
+  .hero::before { content: ""; position: absolute; inset: auto 0 -2px 0; height: 90px; background: var(--bg); clip-path: ellipse(75% 100% at 50% 100%); }
+  .hero h1 { font-size: clamp(2.2rem, 5.5vw, 3.6rem); font-weight: 900; letter-spacing: -1px; text-transform: uppercase; }
+  .hero .slogan { display: inline-block; margin-bottom: 20px; padding: 6px 20px; border: 2px solid var(--accent); border-radius: 999px; color: var(--accent); font-weight: 800; letter-spacing: 3px; font-size: .85rem; text-transform: uppercase; }
+  .hero p { max-width: 640px; margin: 18px auto 34px; font-size: 1.12rem; opacity: .9; }
+  .btn { display: inline-block; padding: 13px 30px; border-radius: 999px; font-weight: 700; text-decoration: none; transition: transform .15s, box-shadow .15s; }
+  .btn:hover { transform: translateY(-2px); }
+  .btn-light { background: var(--accent); color: #fff; box-shadow: 0 8px 20px rgba(0,166,166,.35); }
+  .btn-ghost { border: 2px solid #fff; color: #fff; margin-left: 12px; }
+  .btn-ghost:hover { background: rgba(255,255,255,.12); }
+
+  section { max-width: 1100px; margin: auto; padding: 72px 24px; }
+  .kicker { color: var(--accent); font-weight: 800; text-transform: uppercase; letter-spacing: 2px; font-size: .8rem; }
+  h2 { font-size: 2rem; margin: 8px 0 30px; letter-spacing: -.5px; }
+
+  .cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 22px; }
+  .card { background: #fff; border: 1px solid #dceeee; border-radius: var(--radius); padding: 26px; transition: transform .15s, box-shadow .15s; }
+  .card:hover { transform: translateY(-4px); box-shadow: 0 12px 28px rgba(0,120,120,.12); }
+  .card .icon { width: 46px; height: 46px; border-radius: 12px; background: #e4f7f7; display: flex; align-items: center; justify-content: center; font-size: 1.4rem; margin-bottom: 14px; }
+  .card h3 { margin-bottom: 8px; font-size: 1.15rem; }
+  .card p { color: var(--muted); font-size: .95rem; }
+
+  .stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 20px; text-align: center; }
+  .stat { background: #fff; border: 1px solid #dceeee; border-radius: var(--radius); padding: 28px 16px; }
+  .stat b { display: block; font-size: 2.2rem; color: var(--accent); }
+  .stat span { color: var(--muted); font-size: .9rem; }
+
+  .schedule table { width: 100%; border-collapse: collapse; background: #fff; border-radius: var(--radius); overflow: hidden; border: 1px solid #dceeee; }
+  .schedule th, .schedule td { padding: 14px 18px; text-align: left; border-bottom: 1px solid #eef6f6; font-size: .95rem; }
+  .schedule th { background: #e4f7f7; font-weight: 700; }
+  .tag { display: inline-block; padding: 3px 12px; border-radius: 999px; font-size: .78rem; font-weight: 700; }
+  .tag-route { background: #e4f7f7; color: #007878; }
+  .tag-trail { background: #f0f7e6; color: #4d7c0f; }
+  .tag-piste { background: #fff3e6; color: #c2410c; }
+  .tag-night { background: #eef0f7; color: #4338ca; }
+
+  .cta-box { background: linear-gradient(160deg, var(--ink), var(--accent-dark)); border-radius: 20px; color: #fff; text-align: center; padding: 60px 30px; }
+  .cta-box h2 { margin-bottom: 12px; }
+  .cta-box p { opacity: .9; margin-bottom: 26px; }
+
+  footer { border-top: 1px solid #dceeee; padding: 40px 24px; text-align: center; color: var(--muted); font-size: .9rem; }
+
+  #burger { display: none; background: none; border: none; font-size: 1.6rem; cursor: pointer; color: var(--ink); }
+  @media (max-width: 720px) {
+    nav ul { display: none; position: absolute; top: 62px; right: 16px; flex-direction: column; background: #fff; border: 1px solid #dceeee; border-radius: 12px; padding: 16px 24px; box-shadow: 0 10px 30px rgba(0,0,0,.1); }
+    nav ul.open { display: flex; }
+    #burger { display: block; }
+    .btn-ghost { margin-left: 0; margin-top: 12px; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="nav">
+    <div class="logo">
+      <svg viewBox="0 0 40 40" fill="none" aria-label="Logo UBE">
+        <circle cx="20" cy="20" r="17.5" stroke="#00a6a6" stroke-width="3"/>
+        <path d="M6 26c3-3 5-3 8 0s5 3 8 0 5-3 8 0" stroke="#00a6a6" stroke-width="2" stroke-linecap="round"/>
+        <rect x="17" y="10" width="6" height="7" rx="1" fill="#00a6a6"/>
+        <path d="M20 7v3" stroke="#00a6a6" stroke-width="2" stroke-linecap="round"/>
+        <path d="M11 31h18" stroke="#1c2530" stroke-width="2" stroke-linecap="round"/>
+        <text x="20" y="23.5" text-anchor="middle" font-family="Inter, sans-serif" font-size="5.5" font-weight="800" fill="#1c2530">UBE</text>
+      </svg>
+      <span>Ultra Brest Elite<small>COURIR OU MOURIR</small></span>
+    </div>
+    <button id="burger" aria-label="Menu">☰</button>
+    <nav>
+      <ul id="menu">
+        <li><a href="#activites">Entraînements</a></li>
+        <li><a href="#horaires">Horaires</a></li>
+        <li><a href="#club">Le club</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<section class="hero" style="max-width:none">
+  <span class="slogan">Courir ou mourir</span>
+  <h1>Ultra Brest Elite</h1>
+  <p>Club de course à pied et d'ultra-trail à Brest. Du jogging dominical à l'ultra-finistérien, on s'entraîne ensemble, par tous les temps.</p>
+  <a class="btn btn-light" href="#contact">Rejoindre le club</a>
+  <a class="btn btn-ghost" href="#activites">Nos entraînements</a>
+</section>
+
+<section id="activites">
+  <span class="kicker">Entraînements</span>
+  <h2>Une séance pour chaque objectif</h2>
+  <div class="cards">
+    <div class="card"><div class="icon">🏃</div><h3>Route &amp; Endurance</h3><p>Footings, sorties longues et travail d'allure sur les quais et autour de Brest.</p></div>
+    <div class="card"><div class="icon">⛰️</div><h3>Trail &amp; Dénivelé</h3><p>Préparation ultra : côtes, sentiers côtiers et grimpettes sur le GR34.</p></div>
+    <div class="card"><div class="icon">⏱️</div><h3>Séances fractionnées</h3><p>VMA et seuil sur piste, encadrées par des entraîneurs diplômés.</p></div>
+    <div class="card"><div class="icon">🌙</div><h3>Running nocturne</h3><p>Sorties conviviales en ville après le travail, frontale obligatoire !</p></div>
+  </div>
+</section>
+
+<section id="club" style="padding-top:0">
+  <span class="kicker">Le club</span>
+  <h2>UBE en quelques chiffres</h2>
+  <div class="stats">
+    <div class="stat"><b>180</b><span>adhérents</span></div>
+    <div class="stat"><b>5</b><span>entraîneurs diplômés</span></div>
+    <div class="stat"><b>42</b><span>courses par an</span></div>
+    <div class="stat"><b>10</b><span>ultras au compteur</span></div>
+  </div>
+</section>
+
+<section id="horaires" class="schedule" style="padding-top:0">
+  <span class="kicker">Horaires</span>
+  <h2>Séances de la semaine</h2>
+  <table>
+    <thead><tr><th>Jour</th><th>Horaire</th><th>Séance</th><th>Lieu</th></tr></thead>
+    <tbody>
+      <tr><td>Mardi</td><td>18h30 – 20h00</td><td><span class="tag tag-piste">Fractionné piste</span></td><td>Stade de Kérichen</td></tr>
+      <tr><td>Mercredi</td><td>18h00 – 19h30</td><td><span class="tag tag-route">Endurance foncière</span></td><td>Quais du Port</td></tr>
+      <tr><td>Jeudi</td><td>19h00 – 20h30</td><td><span class="tag tag-night">Running nocturne</span></td><td>Centre-ville</td></tr>
+      <tr><td>Samedi</td><td>9h00 – 12h00</td><td><span class="tag tag-trail">Trail &amp; dénivelé</span></td><td>GR34, Pointe du Diben</td></tr>
+      <tr><td>Dimanche</td><td>9h00 – 11h00</td><td><span class="tag tag-route">Sortie longue</span></td><td>Parcours variable</td></tr>
+    </tbody>
+  </table>
+</section>
+
+<section id="contact" style="padding-top:0">
+  <div class="cta-box">
+    <h2>Prêt à rejoindre l'aventure ?</h2>
+    <p>Venez tester deux séances gratuitement, sans engagement. Débutants bienvenus !</p>
+    <a class="btn btn-light" href="mailto:contact@ultrabrestelite.fr">Nous contacter</a>
+  </div>
+</section>
+
+<footer>
+  © 2026 Ultra Brest Elite · Brest, Finistère · contact@ultrabrestelite.fr · #CourirOuMourir
+</footer>
+
+<script>
+  const burger = document.getElementById('burger');
+  const menu = document.getElementById('menu');
+  burger.addEventListener('click', () => menu.classList.toggle('open'));
+  menu.querySelectorAll('a').forEach(a => a.addEventListener('click', () => menu.classList.remove('open')));
+</script>
+</body>
+</html>
