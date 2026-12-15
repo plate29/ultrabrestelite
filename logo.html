@@ -16,6 +16,9 @@
   @keyframes flotte { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-12px); } }
   .sous-titre { margin-top: 34px; font-weight: 800; letter-spacing: 6px; font-size: .85rem; color: #7fe7e7; text-transform: uppercase; }
   footer { padding: 22px; text-align: center; color: rgba(255,255,255,.55); font-size: .85rem; }
+  .music-btn { position: fixed; bottom: 18px; right: 18px; z-index: 40; background: rgba(28,37,48,.85); color: #fff; border: 1px solid rgba(255,255,255,.25); border-radius: 999px; padding: 12px 18px; font-size: .88rem; font-weight: 700; cursor: pointer; box-shadow: 0 8px 20px rgba(0,0,0,.35); }
+  .music-btn:hover { background: #007878; }
+  #youtube-audio { position: absolute; width: 1px; height: 1px; left: -9999px; top: -9999px; }
 </style>
 </head>
 <body>
@@ -33,6 +36,29 @@
 <footer>
   © 2026 Ultra Brest Elite · Brest, Finistère · #CourirOuMourir
 </footer>
+
+<button class="music-btn" id="btn-musique" aria-label="Activer le fond sonore">🎵 Ambiance sonore</button>
+<div id="youtube-audio"></div>
+<script>
+  var musiqueOn = false;
+  var zoneAudio = document.getElementById('youtube-audio');
+  var btn = document.getElementById('btn-musique');
+  btn.addEventListener('click', function() {
+    musiqueOn = !musiqueOn;
+    if (musiqueOn) {
+      var iframe = document.createElement('iframe');
+      iframe.src = 'https://www.youtube.com/embed/-JqL2WIkaB4?autoplay=1&loop=1&playlist=-JqL2WIkaB4&enablejsapi=1';
+      iframe.allow = 'autoplay; encrypted-media';
+      iframe.title = 'Fond sonore du club';
+      zoneAudio.innerHTML = '';
+      zoneAudio.appendChild(iframe);
+      btn.innerHTML = '⏸️ Couper le son';
+    } else {
+      zoneAudio.innerHTML = '';
+      btn.innerHTML = '🎵 Ambiance sonore';
+    }
+  });
+</script>
 
 </body>
 </html>
