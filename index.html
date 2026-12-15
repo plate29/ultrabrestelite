@@ -320,27 +320,5 @@
   burger.addEventListener('click', () => menu.classList.toggle('open'));
   menu.querySelectorAll('a').forEach(a => a.addEventListener('click', () => menu.classList.remove('open')));
 </script>
-<button class="music-btn" id="btn-musique" aria-label="Activer le fond sonore">🎵 Ambiance sonore</button>
-<div id="youtube-audio"></div>
-<script>
-  var musiqueOn = false;
-  var zoneAudio = document.getElementById('youtube-audio');
-  var btn = document.getElementById('btn-musique');
-  btn.addEventListener('click', function() {
-    musiqueOn = !musiqueOn;
-    if (musiqueOn) {
-      var iframe = document.createElement('iframe');
-      iframe.src = 'https://www.youtube.com/embed/-JqL2WIkaB4?autoplay=1&loop=1&playlist=-JqL2WIkaB4&enablejsapi=1';
-      iframe.allow = 'autoplay; encrypted-media';
-      iframe.title = 'Fond sonore du club';
-      zoneAudio.innerHTML = '';
-      zoneAudio.appendChild(iframe);
-      btn.innerHTML = '⏸️ Couper le son';
-    } else {
-      zoneAudio.innerHTML = '';
-      btn.innerHTML = '🎵 Ambiance sonore';
-    }
-  });
-</script>
 </body>
 </html>
