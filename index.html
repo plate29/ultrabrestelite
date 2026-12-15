@@ -76,6 +76,13 @@
   .shop-item h3 { font-size: 1rem; padding: 12px 16px 2px; }
   .shop-item .prix { color: var(--accent-dark); font-weight: 800; font-size: 1.08rem; }
   .shop-item .btn { padding: 8px 18px; font-size: .85rem; margin-bottom: 18px; }
+  .event { background: #fff; border: 1px solid #dceeee; border-radius: var(--radius); padding: 18px 22px; margin-bottom: 14px; display: flex; gap: 18px; align-items: flex-start; }
+  .event .event-date { background: var(--ink); color: #fff; font-weight: 800; border-radius: 12px; padding: 8px 14px; text-align: center; min-width: 86px; }
+  .event .event-date .mois { display: block; font-size: .72rem; text-transform: uppercase; letter-spacing: 1px; opacity: .85; }
+  .event .event-date .jour { display: block; font-size: 1.3rem; line-height: 1.2; }
+  .event h3 { font-size: 1.05rem; margin-bottom: 4px; }
+  .event .lieu { color: var(--accent-dark); font-weight: 600; font-size: .9rem; margin-bottom: 4px; }
+  .event p { color: var(--muted); font-size: .93rem; }
 
   .cta-box { background: linear-gradient(160deg, var(--ink), var(--accent-dark)); border-radius: 20px; color: #fff; text-align: center; padding: 60px 30px; }
   .cta-box h2 { margin-bottom: 12px; }
@@ -104,6 +111,7 @@
     <nav>
       <ul id="menu">
         <li><a href="#news">News</a></li>
+        <li><a href="#calendrier">Calendrier</a></li>
         <li><a href="#boutique">Boutique</a></li>
         <li><a href="#activites">Entraînements</a></li>
         <li><a href="#horaires">Horaires</a></li>
@@ -184,6 +192,75 @@
       <tr><td>Dimanche</td><td>9h00 – 11h00</td><td><span class="tag tag-route">Sortie longue</span></td><td>Parcours variable</td></tr>
     </tbody>
   </table>
+</section>
+
+<section id="calendrier" style="padding-top:0">
+  <span class="kicker">Calendrier 2027</span>
+  <h2>Les grands trails bretons de 2027</h2>
+  <p style="color: var(--muted); margin-bottom: 26px;">Les rendez-vous de l'année : objectifs, repérages et sorties club. Certaines dates restent à confirmer par les organisateurs.</p>
+
+  <div class="event">
+    <div class="event-date"><span class="mois">Février</span><span class="jour">28</span></div>
+    <div>
+      <h3>Ultra Tour des Côtes d'Armor (UTCA)</h3>
+      <div class="lieu">Lannion · Côte de Granit Rose</div>
+      <p>79,5 km, 52,5 km et 29 km sur les sentiers du Trégor. La 10e édition au départ de la capitale du Trégor.</p>
+    </div>
+  </div>
+
+  <div class="event">
+    <div class="event-date"><span class="mois">Avril</span><span class="jour">24</span></div>
+    <div>
+      <h3>Bretagne Ultra Trail</h3>
+      <div class="lieu">Quistinic → Doëlan · Morbihan / Finistère</div>
+      <p>112 km, 59 km et 29 km entre terre et mer, du village de Poul-Fétan au port de Doëlan. Inscriptions ouvertes à partir du 15 janvier 2027.</p>
+    </div>
+  </div>
+
+  <div class="event">
+    <div class="event-date"><span class="mois">Mai</span><span class="jour">15-16</span></div>
+    <div>
+      <h3>Trail de Guerlédan</h3>
+      <div class="lieu">Bon Repos sur Blavet · Côtes-d'Armor</div>
+      <p>Autoroute du trail breton autour du lac et de l'abbaye de Bon Repos. Accueille les championnats de France de trail 2027.</p>
+    </div>
+  </div>
+
+  <div class="event">
+    <div class="event-date"><span class="mois">Juin</span><span class="jour">23-27</span></div>
+    <div>
+      <h3>Ultra Marin · Grand Raid du Golfe du Morbihan</h3>
+      <div class="lieu">Vannes · Golfe du Morbihan</div>
+      <p>Le grand ultra breton : jusqu'à 175 km et 1 430 m D+ autour du golfe. Se remplit très vite, inscriptions à anticiper.</p>
+    </div>
+  </div>
+
+  <div class="event">
+    <div class="event-date"><span class="mois">Juillet</span><span class="jour">↗</span></div>
+    <div>
+      <h3>Trail du Bout du Monde</h3>
+      <div class="lieu">Plouzané · Finistère</div>
+      <p>Début juillet (date à confirmer). Le trail des abers et des falaises du bout du monde.</p>
+    </div>
+  </div>
+
+  <div class="event">
+    <div class="event-date"><span class="mois">Sept.</span><span class="jour">19</span></div>
+    <div>
+      <h3>Trail de l'Estran</h3>
+      <div class="lieu">Trévou-Tréguignec · Côtes-d'Armor</div>
+      <p>Jusqu'à 32 km sur le sentier des douaniers (GR34), entre estran et chaos granitique.</p>
+    </div>
+  </div>
+
+  <div class="event">
+    <div class="event-date"><span class="mois">Oct.</span><span class="jour">↗</span></div>
+    <div>
+      <h3>Infinity Trail</h3>
+      <div class="lieu">Camaret-sur-Mer · Finistère</div>
+      <p>Octobre (date à confirmer). L'ultra de la presqu'île de Crozon, face à la mer d'Iroise.</p>
+    </div>
+  </div>
 </section>
 
 <section id="boutique" style="padding-top:0">
