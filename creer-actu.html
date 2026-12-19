@@ -69,6 +69,8 @@
         <input type="checkbox" id="f-avant" />
         <label for="f-avant" style="margin:0;">Mise en avant (cadre turquoise, comme les objectifs club)</label>
       </div>
+      <label for="f-image">Photo (optionnel, JPEG ou PNG, redimensionnée automatiquement)</label>
+      <input type="file" id="f-image" accept="image/*" style="font-size:.9rem;" />
       <label for="f-jeton">Jeton GitHub (mémorisé sur cet appareil)</label>
       <input type="password" id="f-jeton" placeholder="github_pat_..." />
       <div class="actions">
@@ -81,6 +83,7 @@
     <div>
       <div class="preview-title">Aperçu en direct</div>
       <div class="news-item" id="apercu">
+        <img id="a-image" alt="" style="display:none;width:100%;max-height:200px;object-fit:cover;border-radius:10px;margin-bottom:10px;" />
         <span class="news-date" id="a-date">19 déc. 2026</span>
         <div>
           <h3 id="a-titre">Votre titre apparaîtra ici</h3>
@@ -114,6 +117,13 @@
     document.getElementById('a-titre').textContent = document.getElementById('f-titre').value.trim() || 'Votre titre apparaîtra ici';
     document.getElementById('a-texte').textContent = document.getElementById('f-texte').value.trim() || 'Le texte de l\'actualité s\'affichera ici, exactement comme sur le site.';
     document.getElementById('apercu').classList.toggle('mise-en-avant', document.getElementById('f-avant').checked);
+    var fic = document.getElementById('f-image').files[0];
+    var imgA = document.getElementById('a-image');
+    if (fic) {
+      var lect = new FileReader();
+      lect.onload = function(e) { imgA.src = e.target.result; imgA.style.display = 'block'; };
+      lect.readAsDataURL(fic);
+    } else { imgA.removeAttribute('src'); imgA.style.display = 'none'; }
   }
 
   ['f-date','f-titre','f-texte','f-avant'].forEach(function(id) {
@@ -136,6 +146,39 @@
     if (!jeton) { ok.textContent = '⚠️ Renseignez votre jeton GitHub pour publier (voir la notice ci-dessous).'; return; }
     if (!t || !x) { ok.textContent = '⚠️ Le titre et le texte sont obligatoires.'; return; }
     localStorage.setItem('ube-jeton', jeton);
+    function envoyerImage() {
+      return new Promise(function(resolve, reject) {
+        var fic = document.getElementById('f-image').files[0];
+        if (!fic) { resolve(null); return; }
+        var lect = new FileReader();
+        lect.onload = function(e) {
+          var img = new Image();
+          img.onload = function() {
+            var MAX = 1200;
+            var k = Math.min(1, MAX / Math.max(img.width, img.height));
+            var cv = document.createElement('canvas');
+            cv.width = Math.round(img.width * k);
+            cv.height = Math.round(img.height * k);
+            cv.getContext('2d').drawImage(img, 0, 0, cv.width, cv.height);
+            var type = (fic.type === 'image/png') ? 'image/png' : 'image/jpeg';
+            var b64 = cv.toDataURL(type, .85).split(',')[1];
+            var ext = type === 'image/png' ? 'png' : 'jpg';
+            var nom = 'images-actu/actu-' + Date.now() + '.' + ext;
+            ok.textContent = '⏳ Envoi de la photo...';
+            fetch('https://api.github.com/repos/plate29/ultrabrestelite/contents/' + nom, {
+              method: 'PUT',
+              headers: { 'Authorization': 'Bearer ' + jeton, 'Accept': 'application/vnd.github+json' },
+              body: JSON.stringify({ message: 'Image actu', content: b64 })
+            }).then(function(r2) {
+              if (!r2.ok) throw new Error('Envoi de la photo refusé — code ' + r2.status);
+              return r2.json();
+            }).then(function(data) { resolve(data.content.download_url); }).catch(reject);
+          };
+          img.src = e.target.result;
+        };
+        lect.readAsDataURL(fic);
+      });
+    }
     btn.disabled = true;
     btn.textContent = '⏳ Publication en cours...';
     ok.textContent = '⏳ Récupération des actualités...';
@@ -160,10 +203,12 @@
         });
       })
       .then(function(res) {
+        return envoyerImage().then(function(imageUrl) {
         var actus;
         try { actus = JSON.parse(res.contenu); } catch (e) { actus = []; }
         if (!Array.isArray(actus)) actus = [];
         ok.textContent = '⏳ Envoi de la nouvelle actualité...';
+        if (imageUrl) nouvelle.image = imageUrl;
         actus.unshift(nouvelle);
         var payload = {
           message: 'Actu : ' + nouvelle.titre,
@@ -175,6 +220,7 @@
           headers: { 'Authorization': 'Bearer ' + jeton, 'Accept': 'application/vnd.github+json' },
           body: JSON.stringify(payload)
         });
+        });
       })
       .then(function(r) {
         if (!r.ok) throw new Error('Écriture refusée — code ' + r.status);
@@ -183,6 +229,7 @@
         document.getElementById('f-titre').value = '';
         document.getElementById('f-texte').value = '';
         document.getElementById('f-avant').checked = false;
+        document.getElementById('f-image').value = '';
         majApercu();
       })
       .catch(function(err) {
