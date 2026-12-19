@@ -277,7 +277,7 @@
     </div>
   </div>
 
-  <p style="text-align:center; margin-top: 26px;"><a class="btn" href="calendrier-2027.html" style="text-decoration:none; background: var(--ink); color:#fff; padding: 12px 28px; border-radius: 999px; font-weight: 700; font-size: .9rem;">📅 Ouvrir le calendrier 2027 en page dédiée</a></p>
+  <p style="text-align:center; margin-top: 26px;"><a class="btn" href="calendrier-2027.html" style="text-decoration:none; background: var(--ink); color:#fff; padding: 12px 28px; border-radius: 999px; font-weight: 700; font-size: .9rem;">📅 Calendrier 2027</a></p>
 </section>
 
 <section id="boutique" style="padding-top:0">
@@ -322,7 +322,7 @@
     var html = '<div class="' + classe + '">';
     html += '<span class="news-date">' + echap(dateAffichee(n.date)) + '</span>';
     html += '<div>';
-    if (n.image) html += '<img src="' + echap(n.image) + '" alt="Illustration de l\'actualit\u00e9" style="width:100%;max-height:280px;object-fit:cover;border-radius:10px;margin-bottom:10px;" />';
+    if (n.image) html += '<img src="' + echap(n.image) + '" alt="Illustration" style="width:100%;max-height:280px;object-fit:cover;border-radius:10px;margin-bottom:10px;" />';
     html += '<h3>' + echap(n.titre) + '</h3><p>' + echap(n.texte);
     if (n.lien) html += ' <a href="' + echap(n.lien) + '" target="_blank" rel="noopener" style="color: var(--accent-dark); font-weight: 600;">' + echap(n.lienTexte || n.lien) + '</a>';
     html += '</p></div></div>';
