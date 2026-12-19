@@ -21,24 +21,24 @@
   @media (max-width: 760px) { .grid { grid-template-columns: 1fr; } }
   .panel { background: #fff; border: 1px solid #dceeee; border-radius: var(--radius); padding: 22px; }
   label { display: block; font-weight: 700; font-size: .85rem; margin: 14px 0 6px; }
-  label:first-child { margin-top: 0; }
-  input[type=text], input[type=date], textarea, select { width: 100%; padding: 10px 12px; border: 1px solid #cfe6e6; border-radius: 10px; font-family: inherit; font-size: .95rem; background: #fbfefe; }
+  .panel label:first-child { margin-top: 0; }
+  input[type=text], input[type=date], input[type=password], textarea { width: 100%; padding: 10px 12px; border: 1px solid #cfe6e6; border-radius: 10px; font-family: inherit; font-size: .95rem; background: #fbfefe; }
   textarea { min-height: 110px; resize: vertical; }
-  input:focus, textarea:focus, select:focus { outline: 2px solid var(--accent); border-color: var(--accent); }
+  input:focus, textarea:focus { outline: 2px solid var(--accent); border-color: var(--accent); }
   .check { display: flex; align-items: center; gap: 8px; margin-top: 16px; font-size: .9rem; font-weight: 600; }
   .check input { width: 18px; height: 18px; accent-color: var(--accent); }
   .actions { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 22px; }
   .btn { display: inline-block; padding: 13px 26px; border-radius: 999px; font-weight: 700; font-size: .92rem; text-decoration: none; border: none; cursor: pointer; }
   .btn-primary { background: var(--accent); color: #fff; box-shadow: 0 8px 20px rgba(0,166,166,.3); }
   .btn-primary:hover { background: var(--accent-dark); }
-  .btn-ghost { background: #fff; color: var(--ink); border: 2px solid var(--ink); }
+  .btn-primary:disabled { opacity: .7; cursor: wait; }
   .preview-title { font-weight: 800; font-size: .8rem; letter-spacing: 2px; text-transform: uppercase; color: var(--muted); margin-bottom: 14px; }
   .news-item { border: 1px solid #dceeee; border-radius: var(--radius); padding: 18px 22px; display: flex; gap: 16px; align-items: flex-start; background: #fff; }
   .news-item.mise-en-avant { border: 2px solid var(--accent); background: #f0fbfb; }
   .news-date { background: #e4f7f7; color: #007878; font-weight: 800; border-radius: 10px; padding: 6px 12px; white-space: nowrap; font-size: .82rem; }
   .news-item h3 { font-size: 1.05rem; margin-bottom: 4px; }
   .news-item p { color: var(--muted); font-size: .95rem; }
-  .note { background: #e4f7f7; border-radius: 10px; padding: 12px 16px; font-size: .85rem; color: #005f5f; margin-top: 20px; }
+  .note { background: #e4f7f7; border-radius: 10px; padding: 12px 16px; font-size: .85rem; color: #005f5f; margin-top: 14px; }
   .ok-msg { display: none; margin-top: 16px; background: #e4f7f7; border-radius: 10px; padding: 12px 16px; font-size: .9rem; color: #005f5f; font-weight: 600; }
   footer { border-top: 1px solid #dceeee; padding: 26px; text-align: center; color: var(--muted); font-size: .85rem; }
 </style>
@@ -55,7 +55,7 @@
 <div class="wrap">
   <span class="kicker">Rédaction</span>
   <h1>Créer une actualité du club</h1>
-  <p class="intro">Composez la news, vérifiez l'aperçu en direct, puis publiez-la. La news est envoyée par mail pour mise en ligne sur le site.</p>
+  <p class="intro">Composez la news, vérifiez l'aperçu en direct, puis publiez-la directement sur le site.</p>
 
   <div class="grid">
     <div class="panel">
@@ -69,12 +69,13 @@
         <input type="checkbox" id="f-avant" />
         <label for="f-avant" style="margin:0;">Mise en avant (cadre turquoise, comme les objectifs club)</label>
       </div>
+      <label for="f-jeton">Jeton GitHub (mémorisé sur cet appareil)</label>
+      <input type="password" id="f-jeton" placeholder="github_pat_..." />
       <div class="actions">
         <button class="btn btn-primary" id="btn-publier">📮 Publier l'actualité</button>
-        <button class="btn btn-ghost" id="btn-copier">📋 Copier le résumé</button>
       </div>
       <div class="ok-msg" id="ok-msg"></div>
-      <p class="note">ℹ️ Le site est un site statique : la publication finale se fait par l'administrateur du club. Le bouton « Publier » prépare un mail pré-rempli avec votre news, et le bouton « Copier » met le résumé en presse-papiers pour l'envoyer par le canal de votre choix (Instagram, mail, chat Vibe...).</p>
+      <p class="note">🔐 <strong>Première utilisation ?</strong> Créez un jeton sur GitHub : <strong>Settings → Developer settings → Fine-grained tokens → Generate new token</strong>, sélectionnez <strong>uniquement le dépôt ultrabrestelite</strong>, permission <strong>Contents : Read and write</strong>. Le jeton reste stocké sur votre appareil et peut être révoqué à tout moment sur GitHub.</p>
     </div>
 
     <div>
@@ -108,61 +109,87 @@
     return parseInt(p[2],10) + ' ' + MOIS[parseInt(p[1],10)-1] + ' ' + p[0];
   }
 
-  function echap(s) {
-    return s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
-  }
-
   function majApercu() {
-    document.getElementById('a-date').textContent = dateAffichee(document.getElementById('f-date').value) || '19 déc. 2026';
-    var t = document.getElementById('f-titre').value.trim();
-    var x = document.getElementById('f-texte').value.trim();
-    document.getElementById('a-titre').textContent = t || 'Votre titre apparaîtra ici';
-    document.getElementById('a-texte').textContent = x || 'Le texte de l'actualité s'affichera ici, exactement comme sur le site.';
-    var avant = document.getElementById('f-avant').checked;
-    document.getElementById('apercu').classList.toggle('mise-en-avant', avant);
-  }
-
-  function resume() {
-    var d = dateAffichee(document.getElementById('f-date').value) || dateAffichee(aujourdhui());
-    var t = document.getElementById('f-titre').value.trim();
-    var x = document.getElementById('f-texte').value.trim();
-    var avant = document.getElementById('f-avant').checked;
-    var r = 'ACTUALITÉ UBE\n';
-    r += 'Date : ' + d + '\n';
-    r += 'Titre : ' + (t || '(sans titre)') + '\n';
-    r += 'Texte : ' + (x || '(texte vide)') + '\n';
-    r += 'Mise en avant : ' + (avant ? 'oui' : 'non');
-    return r;
+    document.getElementById('a-date').textContent = dateAffichee(document.getElementById('f-date').value) || dateAffichee(aujourdhui());
+    document.getElementById('a-titre').textContent = document.getElementById('f-titre').value.trim() || 'Votre titre apparaîtra ici';
+    document.getElementById('a-texte').textContent = document.getElementById('f-texte').value.trim() || 'Le texte de l\'actualité s\'affichera ici, exactement comme sur le site.';
+    document.getElementById('apercu').classList.toggle('mise-en-avant', document.getElementById('f-avant').checked);
   }
 
   ['f-date','f-titre','f-texte','f-avant'].forEach(function(id) {
     document.getElementById(id).addEventListener('input', majApercu);
     document.getElementById(id).addEventListener('change', majApercu);
   });
-
   document.getElementById('f-date').value = aujourdhui();
   majApercu();
 
+  var jetonSauve = localStorage.getItem('ube-jeton');
+  if (jetonSauve) document.getElementById('f-jeton').value = jetonSauve;
+
   document.getElementById('btn-publier').addEventListener('click', function() {
-    var r = resume();
-    var sujet = 'Nouvelle actualité site UBE : ' + (document.getElementById('f-titre').value.trim() || 'sans titre');
-    window.location.href = 'mailto:contact@ultrabrestelite.fr?subject=' + encodeURIComponent(sujet) + '&body=' + encodeURIComponent(r);
+    var btn = this;
+    var jeton = document.getElementById('f-jeton').value.trim();
+    var t = document.getElementById('f-titre').value.trim();
+    var x = document.getElementById('f-texte').value.trim();
     var ok = document.getElementById('ok-msg');
     ok.style.display = 'block';
-    ok.textContent = '✓ Mail préparé ! Si votre logiciel de messagerie ne s\'est pas ouvert, utilisez « Copier le résumé » et envoyez-le à l\'administrateur du site.';
-  });
+    if (!jeton) { ok.textContent = '⚠️ Renseignez votre jeton GitHub pour publier (voir la notice ci-dessous).'; return; }
+    if (!t || !x) { ok.textContent = '⚠️ Le titre et le texte sont obligatoires.'; return; }
+    localStorage.setItem('ube-jeton', jeton);
+    btn.disabled = true;
+    btn.textContent = '⏳ Publication en cours...';
+    ok.textContent = '⏳ Récupération des actualités...';
 
-  document.getElementById('btn-copier').addEventListener('click', function() {
-    var r = resume();
-    if (navigator.clipboard) {
-      navigator.clipboard.writeText(r).then(function() {
-        var ok = document.getElementById('ok-msg');
-        ok.style.display = 'block';
-        ok.textContent = '✓ Résumé copié ! Collez-le où vous voulez (Instagram, mail, chat...).';
+    var nouvelle = {
+      date: document.getElementById('f-date').value || aujourdhui(),
+      titre: t,
+      texte: x,
+      avant: document.getElementById('f-avant').checked
+    };
+
+    var api = 'https://api.github.com/repos/plate29/ultrabrestelite/contents/actus.json';
+
+    fetch(api, { headers: { 'Authorization': 'Bearer ' + jeton, 'Accept': 'application/vnd.github+json' } })
+      .then(function(r) {
+        if (r.status === 404) return { sha: null, contenu: '[]' };
+        if (!r.ok) throw new Error('Lecture du dépôt impossible (jeton invalide ou sans permission ?) — code ' + r.status);
+        return r.json().then(function(data) {
+          var contenu = '[]';
+          try { contenu = decodeURIComponent(escape(atob(data.content.replace(/\n/g, '')))); } catch (e) {}
+          return { sha: data.sha, contenu: contenu };
+        });
+      })
+      .then(function(res) {
+        var actus;
+        try { actus = JSON.parse(res.contenu); } catch (e) { actus = []; }
+        if (!Array.isArray(actus)) actus = [];
+        ok.textContent = '⏳ Envoi de la nouvelle actualité...';
+        actus.unshift(nouvelle);
+        var payload = {
+          message: 'Actu : ' + nouvelle.titre,
+          content: btoa(unescape(encodeURIComponent(JSON.stringify(actus, null, 2))))
+        };
+        if (res.sha) payload.sha = res.sha;
+        return fetch(api, {
+          method: 'PUT',
+          headers: { 'Authorization': 'Bearer ' + jeton, 'Accept': 'application/vnd.github+json' },
+          body: JSON.stringify(payload)
+        });
+      })
+      .then(function(r) {
+        if (!r.ok) throw new Error('Écriture refusée — code ' + r.status);
+        btn.textContent = '✓ Publiée !';
+        ok.textContent = '✓ Actualité publiée ! Elle apparaît sur le site dans 1 à 2 minutes (déploiement GitHub Pages). Rechargez ensuite la page d\'accueil.';
+        document.getElementById('f-titre').value = '';
+        document.getElementById('f-texte').value = '';
+        document.getElementById('f-avant').checked = false;
+        majApercu();
+      })
+      .catch(function(err) {
+        btn.disabled = false;
+        btn.textContent = '📮 Publier l\'actualité';
+        ok.textContent = '❌ ' + err.message;
       });
-    } else {
-      alert(r);
-    }
   });
 </script>
 
