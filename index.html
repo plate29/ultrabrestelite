@@ -145,36 +145,15 @@
   <span class="kicker">News</span>
   <h2>Les dernières actus du club</h2>
   <p style="margin-bottom: 22px;"><a href="creer-actu.html" style="display: inline-block; text-decoration: none; background: var(--accent); color: #fff; font-weight: 700; font-size: .88rem; padding: 10px 20px; border-radius: 999px; box-shadow: 0 8px 18px rgba(0,166,166,.3);">➕ Créer une actualité</a></p>
-  <div class="news-item" style="border: 2px solid var(--accent); background: #f0fbfb;">
-    <span class="news-date">19 déc. 2026</span>
-    <div>
-      <h3>🎯 Brest Urban Trail : jour d'inscription !</h3>
-      <p><strong>Brest comme tu ne l'as jamais courue.</strong> Les inscriptions ouvrent aujourd'hui, <strong>samedi 19 décembre 2026 à 12h00</strong> ! Course objectif club, on y sera en nombre : ne tardez pas, les dossards partent vite.</p>
+  <div id="news-list" aria-live="polite">
+    <div class="news-item" style="border: 2px solid var(--accent); background: #f0fbfb;">
+      <span class="news-date">19 déc. 2026</span>
+      <div>
+        <h3>🎯 Brest Urban Trail : jour d'inscription !</h3>
+        <p><strong>Brest comme tu ne l'as jamais courue.</strong> Les inscriptions ouvrent aujourd'hui, <strong>samedi 19 décembre 2026 à 12h00</strong> ! Course objectif club, on y sera en nombre : ne tardez pas, les dossards partent vite.</p>
+      </div>
     </div>
-  </div>
-  <div class="news-item">
-    <span class="news-date">15 déc. 2026</span>
-    <div>
-      <h3>Inscriptions ouvertes pour la saison 2027</h3>
-      <p>Les inscriptions sont ouvertes à tous les niveaux. Deux séances d'essai gratuites, sans engagement. Rendez-vous au stade du petit Kerzu ou par mail.</p>
-    </div>
-  </div>
-  <div class="news-item">
-    <span class="news-date">14 déc. 2026</span>
-    <div>
-      <h3>15 km du week-end : beaux résultats des coureurs UBE !</h3>
-      <p>Félicitations à Quentin, 7e en 01:12:21, à Julien, 15e en 01:15:12, et à Vincent, 37e en 01:22:13 ! Classement complet sur la plateforme officielle : <a href="https://results.sportinnovation.fr/race/9srrmg-15km-solo" target="_blank" rel="noopener" style="color: var(--accent-dark); font-weight: 600;">results.sportinnovation.fr/race/9srrmg-15km-solo</a></p>
-    </div>
-  </div>
-
-  <div class="news-item">
-    <span class="news-date">1 déc. 2026</span>
-    <div>
-      <h3>Nouveau créneau fractionné le mardi soir</h3>
-      <p>Un entraînement VMA encadré est désormais proposé chaque mardi à 18h30 au stade du petit Kerzu. Tous niveaux bienvenus.</p>
-    </div>
-  </div>
-</section>
+  </div></section>
 
 <section id="activites">
   <span class="kicker">Entraînements</span>
@@ -331,6 +310,31 @@
   © 2026 Ultra Brest Elite · Brest, Finistère · contact@ultrabrestelite.fr · <a href="https://www.instagram.com/ultrabrestelite_ube" target="_blank" rel="noopener" style="color: var(--accent-dark); font-weight: 700;">Instagram</a> · #CourirOuMourir
 </footer>
 
+<script>
+  var MOIS_FR = ['janv.','févr.','mars','avr.','mai','juin','juil.','août','sept.','oct.','nov.','déc.'];
+  function dateAffichee(v) {
+    var p = String(v).split('-');
+    return parseInt(p[2],10) + ' ' + MOIS_FR[parseInt(p[1],10)-1] + ' ' + p[0];
+  }
+  function echap(s) { var d = document.createElement('div'); d.textContent = s; return d.innerHTML; }
+  function carteNews(n) {
+    var classe = n.avant ? 'news-item" style="border: 2px solid var(--accent); background: #f0fbfb;' : 'news-item';
+    var html = '<div class="' + classe + '">';
+    html += '<span class="news-date">' + echap(dateAffichee(n.date)) + '</span>';
+    html += '<div><h3>' + echap(n.titre) + '</h3><p>' + echap(n.texte);
+    if (n.lien) html += ' <a href="' + echap(n.lien) + '" target="_blank" rel="noopener" style="color: var(--accent-dark); font-weight: 600;">' + echap(n.lienTexte || n.lien) + '</a>';
+    html += '</p></div></div>';
+    return html;
+  }
+  fetch('actus.json', { cache: 'no-store' })
+    .then(function(r) { return r.json(); })
+    .then(function(actus) {
+      if (!Array.isArray(actus) || !actus.length) return;
+      var triees = actus.slice().sort(function(a, b) { return b.date.localeCompare(a.date); });
+      document.getElementById('news-list').innerHTML = triees.map(carteNews).join('');
+    })
+    .catch(function() { /* fallback : news integrees affichees */ });
+</script>
 <script>
   const burger = document.getElementById('burger');
   const menu = document.getElementById('menu');
