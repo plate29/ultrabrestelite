@@ -71,8 +71,14 @@
       </div>
       <label for="f-image">Photo (optionnel, JPEG ou PNG, redimensionnée automatiquement)</label>
       <input type="file" id="f-image" accept="image/*" style="font-size:.9rem;" />
-      <label for="f-jeton">Jeton</label>
-      <input type="password" id="f-jeton" placeholder="github_pat_..." />
+      <div class="check" style="margin-top:16px;">
+        <input type="checkbox" id="f-admin" />
+        <label for="f-admin" style="margin:0;">Admin</label>
+      </div>
+      <div id="zone-jeton" style="display:none;">
+        <label for="f-jeton">Jeton</label>
+        <input type="password" id="f-jeton" placeholder="github_pat_..." />
+      </div>
       <div class="actions">
         <button class="btn btn-primary" id="btn-publier">📮 Publier l'actualité</button>
       </div>
@@ -133,8 +139,15 @@
   document.getElementById('f-date').value = aujourdhui();
   majApercu();
 
+  document.getElementById('f-admin').addEventListener('change', function() {
+    document.getElementById('zone-jeton').style.display = this.checked ? 'block' : 'none';
+  });
   var jetonSauve = localStorage.getItem('ube-jeton');
-  if (jetonSauve) document.getElementById('f-jeton').value = jetonSauve;
+  if (jetonSauve) {
+    document.getElementById('f-jeton').value = jetonSauve;
+    document.getElementById('f-admin').checked = true;
+    document.getElementById('zone-jeton').style.display = 'block';
+  }
 
   document.getElementById('btn-publier').addEventListener('click', function() {
     var btn = this;
@@ -143,7 +156,9 @@
     var x = document.getElementById('f-texte').value.trim();
     var ok = document.getElementById('ok-msg');
     ok.style.display = 'block';
-    if (!jeton) {
+    var admin = document.getElementById('f-admin').checked;
+    if (admin && !jeton) { ok.textContent = '⚠️ Mode admin : renseignez le jeton pour publier directement.'; return; }
+    if (!admin) {
       var d0 = document.getElementById('f-date').value || aujourdhui();
       var resume0 = 'ACTUALITÉ UBE\nDate : ' + dateAffichee(d0) + '\nTitre : ' + (t || '(sans titre)') + '\nTexte : ' + (x || '(texte vide)') + '\nMise en avant : ' + (document.getElementById('f-avant').checked ? 'oui' : 'non');
       var sujet0 = 'Proposition d'actualité site UBE : ' + (t || 'sans titre');
