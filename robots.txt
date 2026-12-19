@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+Disallow: /creer-actu.html
+
+Sitemap: https://plate29.github.io/ultrabrestelite/sitemap.xml
