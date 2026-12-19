@@ -1,0 +1,170 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Créer une actualité · Ultra Brest Elite</title>
+<style>
+  :root { --accent: #00a6a6; --accent-dark: #007878; --ink: #1c2530; --bg: #f6fbfb; --muted: #5b7078; --radius: 14px; }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body { font-family: Inter, system-ui, -apple-system, sans-serif; color: var(--ink); background: var(--bg); line-height: 1.6; }
+  header { background: rgba(255,255,255,.93); border-bottom: 1px solid #dceeee; }
+  .nav { max-width: 1100px; margin: auto; display: flex; align-items: center; justify-content: space-between; padding: 12px 24px; }
+  .marque { font-weight: 800; color: var(--accent-dark); }
+  .back { text-decoration: none; color: var(--muted); font-weight: 600; font-size: .95rem; }
+  .back:hover { color: var(--accent); }
+  .wrap { max-width: 860px; margin: auto; padding: 44px 24px 70px; }
+  .kicker { display: inline-block; color: var(--accent); font-weight: 800; font-size: .8rem; letter-spacing: 2px; text-transform: uppercase; margin-bottom: 8px; }
+  h1 { font-size: 1.8rem; margin-bottom: 8px; }
+  .intro { color: var(--muted); margin-bottom: 26px; }
+  .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 26px; align-items: start; }
+  @media (max-width: 760px) { .grid { grid-template-columns: 1fr; } }
+  .panel { background: #fff; border: 1px solid #dceeee; border-radius: var(--radius); padding: 22px; }
+  label { display: block; font-weight: 700; font-size: .85rem; margin: 14px 0 6px; }
+  label:first-child { margin-top: 0; }
+  input[type=text], input[type=date], textarea, select { width: 100%; padding: 10px 12px; border: 1px solid #cfe6e6; border-radius: 10px; font-family: inherit; font-size: .95rem; background: #fbfefe; }
+  textarea { min-height: 110px; resize: vertical; }
+  input:focus, textarea:focus, select:focus { outline: 2px solid var(--accent); border-color: var(--accent); }
+  .check { display: flex; align-items: center; gap: 8px; margin-top: 16px; font-size: .9rem; font-weight: 600; }
+  .check input { width: 18px; height: 18px; accent-color: var(--accent); }
+  .actions { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 22px; }
+  .btn { display: inline-block; padding: 13px 26px; border-radius: 999px; font-weight: 700; font-size: .92rem; text-decoration: none; border: none; cursor: pointer; }
+  .btn-primary { background: var(--accent); color: #fff; box-shadow: 0 8px 20px rgba(0,166,166,.3); }
+  .btn-primary:hover { background: var(--accent-dark); }
+  .btn-ghost { background: #fff; color: var(--ink); border: 2px solid var(--ink); }
+  .preview-title { font-weight: 800; font-size: .8rem; letter-spacing: 2px; text-transform: uppercase; color: var(--muted); margin-bottom: 14px; }
+  .news-item { border: 1px solid #dceeee; border-radius: var(--radius); padding: 18px 22px; display: flex; gap: 16px; align-items: flex-start; background: #fff; }
+  .news-item.mise-en-avant { border: 2px solid var(--accent); background: #f0fbfb; }
+  .news-date { background: #e4f7f7; color: #007878; font-weight: 800; border-radius: 10px; padding: 6px 12px; white-space: nowrap; font-size: .82rem; }
+  .news-item h3 { font-size: 1.05rem; margin-bottom: 4px; }
+  .news-item p { color: var(--muted); font-size: .95rem; }
+  .note { background: #e4f7f7; border-radius: 10px; padding: 12px 16px; font-size: .85rem; color: #005f5f; margin-top: 20px; }
+  .ok-msg { display: none; margin-top: 16px; background: #e4f7f7; border-radius: 10px; padding: 12px 16px; font-size: .9rem; color: #005f5f; font-weight: 600; }
+  footer { border-top: 1px solid #dceeee; padding: 26px; text-align: center; color: var(--muted); font-size: .85rem; }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="nav">
+    <span class="marque">Ultra Brest Elite</span>
+    <a class="back" href="index.html">← Retour au site</a>
+  </div>
+</header>
+
+<div class="wrap">
+  <span class="kicker">Rédaction</span>
+  <h1>Créer une actualité du club</h1>
+  <p class="intro">Composez la news, vérifiez l'aperçu en direct, puis publiez-la. La news est envoyée par mail pour mise en ligne sur le site.</p>
+
+  <div class="grid">
+    <div class="panel">
+      <label for="f-date">Date de la news</label>
+      <input type="date" id="f-date" />
+      <label for="f-titre">Titre</label>
+      <input type="text" id="f-titre" placeholder="Ex. : Brest Urban Trail : jour d'inscription !" />
+      <label for="f-texte">Texte de l'actualité</label>
+      <textarea id="f-texte" placeholder="Le message affiché aux visiteurs du site..."></textarea>
+      <div class="check">
+        <input type="checkbox" id="f-avant" />
+        <label for="f-avant" style="margin:0;">Mise en avant (cadre turquoise, comme les objectifs club)</label>
+      </div>
+      <div class="actions">
+        <button class="btn btn-primary" id="btn-publier">📮 Publier l'actualité</button>
+        <button class="btn btn-ghost" id="btn-copier">📋 Copier le résumé</button>
+      </div>
+      <div class="ok-msg" id="ok-msg"></div>
+      <p class="note">ℹ️ Le site est un site statique : la publication finale se fait par l'administrateur du club. Le bouton « Publier » prépare un mail pré-rempli avec votre news, et le bouton « Copier » met le résumé en presse-papiers pour l'envoyer par le canal de votre choix (Instagram, mail, chat Vibe...).</p>
+    </div>
+
+    <div>
+      <div class="preview-title">Aperçu en direct</div>
+      <div class="news-item" id="apercu">
+        <span class="news-date" id="a-date">19 déc. 2026</span>
+        <div>
+          <h3 id="a-titre">Votre titre apparaîtra ici</h3>
+          <p id="a-texte">Le texte de l'actualité s'affichera ici, exactement comme sur le site.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<footer>
+  © 2026 Ultra Brest Elite · Brest, Finistère · #CourirOuMourir
+</footer>
+
+<script>
+  var MOIS = ['janv.','févr.','mars','avr.','mai','juin','juil.','août','sept.','oct.','nov.','déc.'];
+
+  function aujourdhui() {
+    var d = new Date();
+    return d.getFullYear() + '-' + String(d.getMonth()+1).padStart(2,'0') + '-' + String(d.getDate()).padStart(2,'0');
+  }
+
+  function dateAffichee(v) {
+    if (!v) return '';
+    var p = v.split('-');
+    return parseInt(p[2],10) + ' ' + MOIS[parseInt(p[1],10)-1] + ' ' + p[0];
+  }
+
+  function echap(s) {
+    return s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+  }
+
+  function majApercu() {
+    document.getElementById('a-date').textContent = dateAffichee(document.getElementById('f-date').value) || '19 déc. 2026';
+    var t = document.getElementById('f-titre').value.trim();
+    var x = document.getElementById('f-texte').value.trim();
+    document.getElementById('a-titre').textContent = t || 'Votre titre apparaîtra ici';
+    document.getElementById('a-texte').textContent = x || 'Le texte de l'actualité s'affichera ici, exactement comme sur le site.';
+    var avant = document.getElementById('f-avant').checked;
+    document.getElementById('apercu').classList.toggle('mise-en-avant', avant);
+  }
+
+  function resume() {
+    var d = dateAffichee(document.getElementById('f-date').value) || dateAffichee(aujourdhui());
+    var t = document.getElementById('f-titre').value.trim();
+    var x = document.getElementById('f-texte').value.trim();
+    var avant = document.getElementById('f-avant').checked;
+    var r = 'ACTUALITÉ UBE\n';
+    r += 'Date : ' + d + '\n';
+    r += 'Titre : ' + (t || '(sans titre)') + '\n';
+    r += 'Texte : ' + (x || '(texte vide)') + '\n';
+    r += 'Mise en avant : ' + (avant ? 'oui' : 'non');
+    return r;
+  }
+
+  ['f-date','f-titre','f-texte','f-avant'].forEach(function(id) {
+    document.getElementById(id).addEventListener('input', majApercu);
+    document.getElementById(id).addEventListener('change', majApercu);
+  });
+
+  document.getElementById('f-date').value = aujourdhui();
+  majApercu();
+
+  document.getElementById('btn-publier').addEventListener('click', function() {
+    var r = resume();
+    var sujet = 'Nouvelle actualité site UBE : ' + (document.getElementById('f-titre').value.trim() || 'sans titre');
+    window.location.href = 'mailto:contact@ultrabrestelite.fr?subject=' + encodeURIComponent(sujet) + '&body=' + encodeURIComponent(r);
+    var ok = document.getElementById('ok-msg');
+    ok.style.display = 'block';
+    ok.textContent = '✓ Mail préparé ! Si votre logiciel de messagerie ne s\'est pas ouvert, utilisez « Copier le résumé » et envoyez-le à l\'administrateur du site.';
+  });
+
+  document.getElementById('btn-copier').addEventListener('click', function() {
+    var r = resume();
+    if (navigator.clipboard) {
+      navigator.clipboard.writeText(r).then(function() {
+        var ok = document.getElementById('ok-msg');
+        ok.style.display = 'block';
+        ok.textContent = '✓ Résumé copié ! Collez-le où vous voulez (Instagram, mail, chat...).';
+      });
+    } else {
+      alert(r);
+    }
+  });
+</script>
+
+</body>
+</html>
