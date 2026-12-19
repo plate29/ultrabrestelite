@@ -1,0 +1,28 @@
+[
+  {
+    "date": "2026-12-19",
+    "titre": "🎯 Brest Urban Trail : jour d'inscription !",
+    "texte": "Brest comme tu ne l'as jamais courue. Les inscriptions ouvrent aujourd'hui, samedi 19 décembre 2026 à 12h00 ! Course objectif club, on y sera en nombre : ne tardez pas, les dossards partent vite.",
+    "avant": true
+  },
+  {
+    "date": "2026-12-15",
+    "titre": "Inscriptions ouvertes pour la saison 2027",
+    "texte": "Les inscriptions sont ouvertes à tous les niveaux. Deux séances d'essai gratuites, sans engagement. Rendez-vous au stade du petit Kerzu ou par mail.",
+    "avant": false
+  },
+  {
+    "date": "2026-12-14",
+    "titre": "15 km du week-end : beaux résultats des coureurs UBE !",
+    "texte": "Félicitations à Quentin, 7e en 01:12:21, à Julien, 15e en 01:15:12, et à Vincent, 37e en 01:22:13 ! Classement complet sur la plateforme officielle : results.sportinnovation.fr/race/9srrmg-15km-solo",
+    "avant": false,
+    "lien": "https://results.sportinnovation.fr/race/9srrmg-15km-solo",
+    "lienTexte": "results.sportinnovation.fr/race/9srrmg-15km-solo"
+  },
+  {
+    "date": "2026-12-01",
+    "titre": "Nouveau créneau fractionné le mardi soir",
+    "texte": "Un entraînement VMA encadré est désormais proposé chaque mardi à 18h30 au stade du petit Kerzu. Tous niveaux bienvenus.",
+    "avant": false
+  }
+]
