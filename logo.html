@@ -76,14 +76,14 @@
 
 <div style="max-width: 380px; margin: 46px auto 14px; padding: 20px 22px; text-align: center; background: rgba(0,166,166,.09); border: 1px solid rgba(0,166,166,.3); border-radius: 14px;">
   <div id="compteur-visites" style="font-weight: 800; font-size: 1.7rem; color: #00887a;">…</div>
-  <div style="font-size: .85rem; color: #6b7c85; margin-top: 2px;">visites de cette page</div>
+  <div style="font-size: .85rem; color: #6b7c85; margin-top: 2px;">visites du site internet ultrabrestelite.fr</div>
 </div>
 <script>
   // Une visite par session : les rechargements de page ne comptent pas deux fois
-  var dejaVu = sessionStorage.getItem('ube-visite-logo');
+  var dejaVu = null; try { dejaVu = sessionStorage.getItem('ube-visite'); } catch (e) {}
   var url = dejaVu ? 'https://abacus.jasoncameron.dev/get/ultrabrestelite/visites'
                    : 'https://abacus.jasoncameron.dev/hit/ultrabrestelite/visites';
-  if (!dejaVu) { try { sessionStorage.setItem('ube-visite-logo', '1'); } catch (e) {} }
+  if (!dejaVu) { try { sessionStorage.setItem('ube-visite', '1'); } catch (e) {} }
   fetch(url)
     .then(function(r) { if (!r.ok) throw new Error('compteur indisponible'); return r.json(); })
     .then(function(d) { document.getElementById('compteur-visites').textContent = (d.value || 0).toLocaleString('fr-FR'); })
