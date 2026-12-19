@@ -74,5 +74,16 @@
   document.querySelector('.logo-geant').addEventListener('click', lancerMusique);
 </script>
 
+<div style="max-width: 380px; margin: 46px auto 14px; padding: 20px 22px; text-align: center; background: rgba(0,166,166,.09); border: 1px solid rgba(0,166,166,.3); border-radius: 14px;">
+  <div id="compteur-visites" style="font-weight: 800; font-size: 1.7rem; color: #00887a;">…</div>
+  <div style="font-size: .85rem; color: #6b7c85; margin-top: 2px;">visites de cette page</div>
+</div>
+<script>
+  fetch('https://abacus.jasoncameron.dev/hit/ultrabrestelite/visites')
+    .then(function(r) { return r.json(); })
+    .then(function(d) { document.getElementById('compteur-visites').textContent = (d.value || 0).toLocaleString('fr-FR'); })
+    .catch(function() { document.getElementById('compteur-visites').parentElement.style.display = 'none'; });
+</script>
+
 </body>
 </html>
