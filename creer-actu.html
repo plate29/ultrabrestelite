@@ -262,5 +262,14 @@
   });
 </script>
 
+<script>
+  try {
+    if (!sessionStorage.getItem('ube-visite')) {
+      sessionStorage.setItem('ube-visite', '1');
+      fetch('https://abacus.jasoncameron.dev/hit/ultrabrestelite/visites').catch(function() {});
+    }
+  } catch (e) {}
+</script>
+
 </body>
 </html>
