@@ -132,7 +132,7 @@
     } else { imgA.removeAttribute('src'); imgA.style.display = 'none'; }
   }
 
-  ['f-date','f-titre','f-texte','f-avant'].forEach(function(id) {
+  ['f-date','f-titre','f-texte','f-avant','f-image'].forEach(function(id) {
     document.getElementById(id).addEventListener('input', majApercu);
     document.getElementById(id).addEventListener('change', majApercu);
   });
