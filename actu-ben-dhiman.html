@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8" />
+<meta name="description" content="Ben Dhiman débarque sur les terres de l'Ultra Brest Elite : le défi est lancé ! Découvrez la news du club et suivez ses préparations pour la saison 2027." />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Ben Dhiman débarque sur les terres de l'UBE · Ultra Brest Elite</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🏃</text></svg>" />
+<style>
+  :root { --accent: #00a6a6; --accent-dark: #007878; --ink: #1c2530; --bg: #f6fbfb; --muted: #5b7078; --radius: 14px; }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body { font-family: Inter, system-ui, -apple-system, sans-serif; color: var(--ink); background: var(--bg); line-height: 1.7; }
+  header { background: rgba(255,255,255,.93); border-bottom: 1px solid #dceeee; }
+  .nav { max-width: 1100px; margin: auto; display: flex; align-items: center; justify-content: space-between; padding: 12px 24px; }
+  .back { text-decoration: none; color: var(--muted); font-weight: 600; font-size: .95rem; }
+  .back:hover { color: var(--accent); }
+  .wrap { max-width: 720px; margin: auto; padding: 50px 24px 70px; }
+  .kicker { display: inline-block; color: var(--accent-dark); font-weight: 800; font-size: .8rem; letter-spacing: 2px; text-transform: uppercase; margin-bottom: 8px; }
+  h1 { font-size: 2rem; letter-spacing: -.5px; line-height: 1.25; margin-bottom: 14px; }
+  .date { color: var(--muted); font-size: .95rem; margin-bottom: 28px; }
+  .card { background: #fff; border: 1px solid #dceeee; border-radius: var(--radius); padding: 26px 28px; margin-bottom: 22px; }
+  .card.highlight { border: 2px solid var(--accent); background: #f0fbfb; }
+  .card p { color: var(--muted); margin-bottom: 14px; }
+  .card p:last-child { margin-bottom: 0; }
+  .card strong { color: var(--ink); }
+  h2 { font-size: 1.25rem; margin-bottom: 10px; }
+  .bienvenue { font-size: 1.15rem; font-weight: 700; color: var(--accent-dark); }
+  .actions { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 30px; }
+  .btn { display: inline-block; padding: 12px 22px; border-radius: 999px; font-weight: 700; font-size: .95rem; text-decoration: none; }
+  .btn-primary { background: var(--accent); color: #fff; }
+  .btn-primary:hover { background: var(--accent-dark); }
+  .btn-ghost { border: 1px solid #cfe6e6; color: var(--accent-dark); background: #fff; }
+  footer { border-top: 1px solid #dceeee; padding: 30px 24px; text-align: center; color: var(--muted); font-size: .9rem; }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="nav">
+    <span style="font-weight: 800; color: var(--accent-dark);">Ultra Brest Elite</span>
+    <a class="back" href="index.html">← Retour au site</a>
+  </div>
+</header>
+
+<div class="wrap">
+  <span class="kicker">Actualité du club</span>
+  <h1>Ben Dhiman débarque sur les terres de l'UBE : le défi est lancé !</h1>
+  <div class="date">📅 Lundi 21 décembre 2026</div>
+
+  <div class="card highlight">
+    <p class="bienvenue">Bienvenue à Ben Dhiman, qui rejoint les terres de l'Ultra Brest Elite !</p>
+    <p>Le défi est lancé : entre les trails bretons du calendrier et les objectifs du club, la saison 2027 s'annonce intense. Suivez ses entraînements et ses courses sur le site et sur Instagram. <strong>Bienvenue dans la famille UBE !</strong></p>
+  </div>
+
+  <div class="card">
+    <h2>🎯 Un nouveau défi pour le club</h2>
+    <p>L'arrivée de Ben Dhiman marque une étape de plus dans l'histoire de l'Ultra Brest Elite. Comme tous les membres de l'UBE, il portera les couleurs du club sur les sentiers, du jogging dominical aux ultras du calendrier 2027.</p>
+    <p>Entre le Brest Urban Trail, l'Ultra Trail des Paiens en Alsace et les grands trails bretons, les occasions de courir ensemble ne manqueront pas.</p>
+  </div>
+
+  <div class="card">
+    <h2>📸 Suivre l'aventure</h2>
+    <p>Les prochaines actualités du club, les entraînements et les courses de Ben seront partagés ici, dans la rubrique Actualités, et sur notre compte Instagram. Restez connectés : la saison 2027 ne fait que commencer !</p>
+  </div>
+
+  <div class="actions">
+    <a class="btn btn-primary" href="https://www.instagram.com/ultrabrestelite_ube" target="_blank" rel="noopener">📸 Suivez-nous sur Instagram</a>
+    <a class="btn btn-ghost" href="index.html#news">Toutes les actualités</a>
+  </div>
+</div>
+
+<footer>
+  Ultra Brest Elite · Club de course à pied et d'ultra-trail à Brest<br />
+  <a href="index.html" style="color: var(--accent-dark);">← Retour à l'accueil</a>
+</footer>
+
+<script>
+  try {
+    if (!sessionStorage.getItem('ube-visite')) {
+      sessionStorage.setItem('ube-visite', '1');
+      fetch('https://abacus.jasoncameron.dev/hit/ultrabrestelite/visites').catch(function() {});
+    }
+  } catch (e) {}
+</script>
+
+</body>
+</html>
