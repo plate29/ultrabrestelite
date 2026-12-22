@@ -330,14 +330,17 @@
   }
   function echap(s) { var d = document.createElement('div'); d.textContent = s; return d.innerHTML; }
   function carteNews(n) {
-    var classe = n.avant ? 'news-item" style="border: 2px solid var(--accent); background: #f0fbfb;' : 'news-item';
-    var html = '<div class="' + classe + '">';
+    var styleCarte = n.avant ? 'border: 2px solid var(--accent); background: #f0fbfb;' : '';
+    if (n.page) styleCarte += 'cursor:pointer;';
+    var html = '<div class="news-item"' + (styleCarte ? ' style="' + styleCarte + '"' : '') + (n.page ? ' onclick="location.href=\'' + n.page + '\'"' : '') + '>';
     html += '<span class="news-date">' + echap(dateAffichee(n.date)) + '</span>';
     html += '<div>';
     if (n.image) html += '<img src="' + echap(n.image) + '" alt="Illustration" style="width:100%;max-height:280px;object-fit:cover;border-radius:10px;margin-bottom:10px;" />';
     html += '<h3>' + echap(n.titre) + '</h3><p>' + echap(n.texte);
     if (n.lien) html += ' <a href="' + echap(n.lien) + '" target="_blank" rel="noopener" style="color: var(--accent-dark); font-weight: 600;">' + echap(n.lienTexte || n.lien) + '</a>';
-    html += '</p></div></div>';
+    html += '</p>';
+    if (n.page) html += '<p style="margin-top:8px;"><span style="color: var(--accent-dark); font-weight: 700; font-size: .9rem;">Lire l\'article \u2192</span></p>';
+    html += '</div></div>';
     return html;
   }
   fetch('actus.json', { cache: 'no-store' })
