@@ -331,19 +331,21 @@
   function echap(s) { var d = document.createElement('div'); d.textContent = s; return d.innerHTML; }
   function carteNews(n) {
     var styleCarte = n.avant ? 'border: 2px solid var(--accent); background: #f0fbfb;' : '';
-    if (n.page) styleCarte += 'cursor:pointer;';
-    var html = '<div class="news-item"' + (styleCarte ? ' style="' + styleCarte + '"' : '') + (n.page ? ' onclick="location.href=\'' + n.page + '\'"' : '') + '>';
+    var balise = n.page && !n.lien ? 'a' : 'div';
+    if (balise === 'a') styleCarte += 'display:block; color:inherit; text-decoration:none; cursor:pointer;';
+    var html = '<' + balise + ' class="news-item"' + (styleCarte ? ' style="' + styleCarte + '"' : '') + (balise === 'a' ? ' href="' + echap(n.page) + '"' : '') + '>';
     html += '<span class="news-date">' + echap(dateAffichee(n.date)) + '</span>';
     html += '<div>';
     if (n.image) html += '<img src="' + echap(n.image) + '" alt="Illustration" style="width:100%;max-height:280px;object-fit:cover;border-radius:10px;margin-bottom:10px;" />';
     html += '<h3>' + echap(n.titre) + '</h3><p>' + echap(n.texte);
     if (n.lien) html += ' <a href="' + echap(n.lien) + '" target="_blank" rel="noopener" style="color: var(--accent-dark); font-weight: 600;">' + echap(n.lienTexte || n.lien) + '</a>';
     html += '</p>';
-    if (n.page) html += '<p style="margin-top:8px;"><span style="color: var(--accent-dark); font-weight: 700; font-size: .9rem;">Lire l\'article \u2192</span></p>';
-    html += '</div></div>';
+    if (n.page && balise === 'a') html += '<p style="margin-top:8px;"><span style="color: var(--accent-dark); font-weight: 700; font-size: .9rem;">Lire l\'article \u2192</span></p>';
+    if (n.page && balise === 'div') html += '<p style="margin-top:8px;"><a href="' + echap(n.page) + '" style="color: var(--accent-dark); font-weight: 700; font-size: .9rem;">Lire l\'article \u2192</a></p>';
+    html += '</div></' + balise + '>';
     return html;
   }
-  fetch('actus.json', { cache: 'no-store' })
+  fetch('actus.json?v=20261222', { cache: 'no-store' })
     .then(function(r) { return r.json(); })
     .then(function(actus) {
       if (!Array.isArray(actus) || !actus.length) return;
