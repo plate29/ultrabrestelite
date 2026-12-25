@@ -4,7 +4,7 @@
 <meta charset="UTF-8" />
 <meta name="description" content="Contactez le club Ultra Brest Elite : questions, essais gratuits, informations sur les entraînements et le maillot officiel." />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self' https://abacus.jasoncameron.dev; font-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'" />
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self' https://abacus.jasoncameron.dev https://formsubmit.co; font-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'" />
 <meta name="referrer" content="strict-origin-when-cross-origin" />
 <meta http-equiv="Permissions-Policy" content="camera=(), microphone=(), geolocation=(), payment=(), usb=()" />
 <title>Nous contacter · Ultra Brest Elite</title>
@@ -53,7 +53,7 @@
 
 <div class="wrap">
   <h1>Nous contacter</h1>
-  <p class="intro">Une question, une envie d'essayer, un message pour le club ? Écrivez-nous, on répond vite.</p>
+  <p class="intro">Une question, une envie d'essayer, un message pour le club ? Le formulaire part directement, sans ouvrir votre messagerie.</p>
 
   <form id="form-contact" novalidate>
     <div style="position:absolute;left:-9999px;top:-9999px;" aria-hidden="true">
@@ -73,7 +73,7 @@
     <label for="message">Votre message *</label>
     <textarea id="message" required minlength="10" placeholder="Bonjour, je souhaite..."></textarea>
 
-    <button type="submit" class="btn" id="btn-envoyer">Envoyer le message</button>
+    <button type="submit" class="btn" id="btn-envoyer">Envoyer directement</button>
     <p id="retour"></p>
   </form>
 </div>
@@ -85,6 +85,7 @@
   var derniereEnvoi = parseInt(sessionStorage.getItem('ube-contact-time') || '0', 10);
   var form = document.getElementById('form-contact');
   var retour = document.getElementById('retour');
+  var btn = document.getElementById('btn-envoyer');
 
   form.addEventListener('submit', function(e) {
     e.preventDefault();
@@ -99,7 +100,7 @@
     retour.textContent = '';
 
     // Anti-bot 1 : honeypot
-    if (piege !== '') { retour.className = 'err'; retour.textContent = '⚠️ Envoi refusé.'; return; }
+    if (piege !== '') { retour.className = 'err'; retour.textContent = 'Envoi refusé.'; return; }
     // Anti-bot 2 : moins de 3 secondes sur la page
     if (Date.now() - heureCharge < 3000) { retour.className = 'err'; retour.textContent = '⚠️ Trop rapide : prenez le temps de remplir le formulaire.'; return; }
     // Anti-bot 3 : rate-limiting 30 s
@@ -108,29 +109,52 @@
       retour.className = 'err'; retour.textContent = '⚠️ Réessayez dans ' + attente + ' s.'; return;
     }
 
-    // Validation des champs
+    // Validation
     if (nom.length < 2) { retour.className = 'err'; retour.textContent = '⚠️ Indiquez votre nom.'; return; }
     if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(courriel)) { retour.className = 'err'; retour.textContent = '⚠️ Adresse e-mail invalide.'; return; }
     if (message.length < 10) { retour.className = 'err'; retour.textContent = '⚠️ Votre message doit contenir au moins 10 caractères.'; return; }
 
-    // Construction du mail (destinataire jamais exposé dans le HTML)
+    // Envoi direct via FormSubmit (sans ouvrir la messagerie)
     var dest = atob('Y29udGFjdEB1bHRyYWJyZXN0ZWxpdGUuZnI=');
-    var sujetFinal = '[Site UBE] ' + (sujet || 'Message de ' + nom);
-    var corps = 'Nom : ' + nom + '\nE-mail : ' + courriel + '\n\n' + message;
-
     derniereEnvoi = Date.now();
     sessionStorage.setItem('ube-contact-time', String(derniereEnvoi));
 
-    var btn = document.getElementById('btn-envoyer');
     btn.disabled = true;
-    btn.textContent = '⏳ Ouverture de votre messagerie...';
+    btn.textContent = '⏳ Envoi en cours...';
+    retour.className = '';
+    retour.textContent = '';
 
-    window.location.href = 'mailto:' + dest + '?subject=' + encodeURIComponent(sujetFinal) + '&body=' + encodeURIComponent(corps);
-
-    retour.className = 'ok';
-    retour.textContent = '✓ Votre logiciel de messagerie s\'est ouvert avec le message pré-rempli. Cliquez sur Envoyer pour nous le transmettre.';
-
-    setTimeout(function() { btn.disabled = false; btn.textContent = 'Envoyer le message'; }, 4000);
+    fetch('https://formsubmit.co/ajax/' + dest, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+      body: JSON.stringify({
+        _subject: '[Site UBE] ' + (sujet || 'Message de ' + nom),
+        _replyto: courriel,
+        _honey: piege,
+        nom: nom,
+        email: courriel,
+        sujet: sujet || '(sans sujet)',
+        message: message
+      })
+    })
+    .then(function(r) { return r.json(); })
+    .then(function(data) {
+      if (data.success === 'true' || data.message) {
+        retour.className = 'ok';
+        retour.textContent = '✓ Message envoyé ! Nous vous répondrons rapidement.';
+        form.reset();
+      } else {
+        throw new Error('echec');
+      }
+    })
+    .catch(function() {
+      retour.className = 'err';
+      retour.textContent = '⚠️ Erreur d\'envoi. Vérifiez votre connexion et réessayez.';
+    })
+    .finally(function() {
+      btn.disabled = false;
+      btn.textContent = 'Envoyer directement';
+    });
   });
 </script>
 
