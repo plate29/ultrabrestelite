@@ -87,6 +87,15 @@
   var retour = document.getElementById('retour');
   var btn = document.getElementById('btn-envoyer');
 
+  // Pré-remplissage depuis l'URL (ex: contact.html?sujet=...&message=...)
+  try {
+    var params = new URLSearchParams(window.location.search);
+    var sujetURL = params.get('sujet');
+    var messageURL = params.get('message');
+    if (sujetURL) document.getElementById('sujet').value = sujetURL;
+    if (messageURL) document.getElementById('message').value = messageURL;
+  } catch (e) {}
+
   form.addEventListener('submit', function(e) {
     e.preventDefault();
 
