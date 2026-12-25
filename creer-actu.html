@@ -80,7 +80,12 @@
         <input type="password" id="f-jeton" placeholder="github_pat_..." />
       </div>
       <div class="actions">
-        <button class="btn btn-primary" id="btn-publier">📮 Publier l'actualité</button>
+        <!-- Honeypot anti-bots : invisible pour les humains, rempli par les bots -->
+  <div style="position:absolute;left:-9999px;top:-9999px;" aria-hidden="true">
+    <label for="f-site-web">Ne pas remplir</label>
+    <input type="text" id="f-site-web" name="site-web" tabindex="-1" autocomplete="off" />
+  </div>
+  <button class="btn btn-primary" id="btn-publier">📮 Publier l'actualité</button>
       </div>
       <div class="ok-msg" id="ok-msg"></div>
       
@@ -149,13 +154,28 @@
     document.getElementById('zone-jeton').style.display = 'block';
   }
 
+  var heureCharge = Date.now();
+  var derniereSoumission = parseInt(sessionStorage.getItem('ube-derniere-pub') || '0', 10);
   document.getElementById('btn-publier').addEventListener('click', function() {
     var btn = this;
+    var ok = document.getElementById('ok-msg');
+    ok.style.display = 'block';
+    // Anti-bot 1 : honeypot rempli = robot
+    var piege = document.getElementById('f-site-web');
+    if (piege && piege.value.trim() !== '') { ok.textContent = '⚠️ Soumission refusée.'; return; }
+    // Anti-bot 2 : moins de 3 secondes sur la page = automatisé
+    if (Date.now() - heureCharge < 3000) { ok.textContent = '⚠️ Trop rapide : remplissez le formulaire avant de publier.'; return; }
+    // Anti-bot 3 : rate-limiting, 1 tentative max toutes les 30 s
+    if (Date.now() - derniereSoumission < 30000) {
+      var attente = Math.ceil((30000 - (Date.now() - derniereSoumission)) / 1000);
+      ok.textContent = '⚠️ Trop de tentatives. Réessayez dans ' + attente + ' s.';
+      return;
+    }
+    derniereSoumission = Date.now();
+    sessionStorage.setItem('ube-derniere-pub', String(derniereSoumission));
     var jeton = document.getElementById('f-jeton').value.trim();
     var t = document.getElementById('f-titre').value.trim();
     var x = document.getElementById('f-texte').value.trim();
-    var ok = document.getElementById('ok-msg');
-    ok.style.display = 'block';
     var admin = document.getElementById('f-admin').checked;
     if (admin && !jeton) { ok.textContent = '⚠️ Mode admin : renseignez le jeton pour publier directement.'; return; }
     if (!admin) {
