@@ -48,6 +48,19 @@
 </style>
 </head>
 <body>
+<div id="porte-admin" style="min-height: 100vh; display: flex; align-items: center; justify-content: center; background: var(--bg);">
+  <div style="max-width: 420px; width: 90%; padding: 48px 40px; background: #fff; border: 1px solid #dceeee; border-radius: 14px; text-align: center; box-shadow: 0 8px 30px rgba(0,0,0,.07);">
+    <div style="font-size: 2.4rem; margin-bottom: 12px;">🔒</div>
+    <h2 style="margin-bottom: 8px; font-size: 1.4rem;">Accès administrateur</h2>
+    <p style="color: var(--muted); font-size: .92rem; margin-bottom: 28px;">Cette page est réservée à la gestion des actualités du club.</p>
+    <input type="password" id="mot-de-passe" placeholder="Mot de passe admin" style="width: 100%; padding: 14px 18px; border: 1px solid #cde4e4; border-radius: 10px; font-size: 1rem; text-align: center; background: #fafdfd; box-sizing: border-box;" />
+    <button id="btn-deverrouiller" style="width: 100%; margin-top: 16px; padding: 14px; border: none; border-radius: 999px; background: var(--accent); color: #fff; font-weight: 700; font-size: 1rem; cursor: pointer;">Déverrouiller</button>
+    <p id="erreur-mdp" style="margin-top: 14px; font-size: .88rem; color: #c2410c; font-weight: 600; min-height: 1.2em;"></p>
+    <p style="margin-top: 20px; font-size: .82rem; color: var(--muted);"><a href="index.html" style="color: var(--accent); text-decoration: none; font-weight: 600;">← Retour au site public</a></p>
+  </div>
+</div>
+<div id="contenu-admin" style="display: none;">
+
 
 <header>
   <div class="nav">
@@ -113,6 +126,62 @@
   © 2026 Ultra Brest Elite · Brest, Finistère · #CourirOuMourir
 </footer>
 
+</div>
+
+<script>
+  // Porte admin : mot de passe hashé en SHA-256, jamais en clair
+  var HASH_ATTENDU = "924eaa47d3f50c054b855a13dbb40216e26a4cfa101dff553fab56c15226b2ac";
+  var echecsMdp = parseInt(sessionStorage.getItem("ube-mdp-echecs") || "0", 10);
+  var dernierEchec = parseInt(sessionStorage.getItem("ube-mdp-dernier") || "0", 10);
+
+  function hashTexte(txt) {
+    var enc = new TextEncoder();
+    return crypto.subtle.digest("SHA-256", enc.encode(txt)).then(function(buf) {
+      return Array.from(new Uint8Array(buf)).map(function(b) { return b.toString(16).padStart(2, "0"); }).join("");
+    });
+  }
+
+  if (sessionStorage.getItem("ube-admin-ok") === "1") {
+    document.getElementById("porte-admin").style.display = "none";
+    document.getElementById("contenu-admin").style.display = "block";
+  }
+
+  function tentativeDeverrouillage() {
+    var saisie = document.getElementById("mot-de-passe").value;
+    var err = document.getElementById("erreur-mdp");
+    err.textContent = "";
+    // Anti brute-force : cooldown progressif
+    if (echecsMdp >= 3 && Date.now() - dernierEchec < 30000) {
+      err.textContent = "⚠️ Trop de tentatives. Réessayez dans " + Math.ceil((30000 - (Date.now() - dernierEchec)) / 1000) + " s.";
+      return;
+    }
+    if (echecsMdp >= 5 && Date.now() - dernierEchec < 300000) {
+      err.textContent = "⚠️ Accès temporairement bloqué. Réessayez dans " + Math.ceil((300000 - (Date.now() - dernierEchec)) / 60000) + " min.";
+      return;
+    }
+    hashTexte(saisie).then(function(hashSaisi) {
+      if (hashSaisi === HASH_ATTENDU) {
+        echecsMdp = 0;
+        sessionStorage.setItem("ube-mdp-echecs", "0");
+        sessionStorage.setItem("ube-admin-ok", "1");
+        document.getElementById("porte-admin").style.display = "none";
+        document.getElementById("contenu-admin").style.display = "block";
+      } else {
+        echecsMdp++;
+        dernierEchec = Date.now();
+        sessionStorage.setItem("ube-mdp-echecs", String(echecsMdp));
+        sessionStorage.setItem("ube-mdp-dernier", String(dernierEchec));
+        err.textContent = "⚠️ Mot de passe incorrect.";
+        document.getElementById("mot-de-passe").value = "";
+      }
+    });
+  }
+
+  document.getElementById("btn-deverrouiller").addEventListener("click", tentativeDeverrouillage);
+  document.getElementById("mot-de-passe").addEventListener("keydown", function(e) {
+    if (e.key === "Enter") tentativeDeverrouillage();
+  });
+</script>
 <script>
   var MOIS = ['janv.','févr.','mars','avr.','mai','juin','juil.','août','sept.','oct.','nov.','déc.'];
 
