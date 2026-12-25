@@ -173,9 +173,12 @@
       return new Promise(function(resolve, reject) {
         var fic = document.getElementById('f-image').files[0];
         if (!fic) { resolve(null); return; }
+        if (fic.size > 10 * 1024 * 1024) { reject(new Error('Image trop volumineuse (max 10 Mo).')); return; }
+        if (!/^image\/(png|jpe?g|webp|gif|bmp)$/i.test(fic.type)) { reject(new Error('Type de fichier non autorisé : PNG, JPEG, WebP ou GIF uniquement.')); return; }
         var lect = new FileReader();
         lect.onload = function(e) {
           var img = new Image();
+          img.onerror = function() { reject(new Error('Fichier image illisible ou corrompu.')); };
           img.onload = function() {
             var MAX = 1200;
             var k = Math.min(1, MAX / Math.max(img.width, img.height));
@@ -259,7 +262,9 @@
         btn.disabled = false;
         btn.textContent = '📮 Publier l\'actualité';
         ok.textContent = '❌ ' + err.message;
-      });
+            btn.disabled = false;
+      btn.textContent = 'Publier l'actualité';
+    });
   });
 </script>
 
