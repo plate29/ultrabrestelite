@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8" />
+<meta name="description" content="Contactez le club Ultra Brest Elite : questions, essais gratuits, informations sur les entraînements et le maillot officiel." />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self' https://abacus.jasoncameron.dev; font-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'" />
+<meta name="referrer" content="strict-origin-when-cross-origin" />
+<meta http-equiv="Permissions-Policy" content="camera=(), microphone=(), geolocation=(), payment=(), usb=()" />
+<title>Nous contacter · Ultra Brest Elite</title>
+<style>
+  :root { --accent: #00a6a6; --accent-dark: #007878; --ink: #1c2530; --bg: #f6fbfb; --muted: #5b7078; --radius: 14px; }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body { font-family: Inter, system-ui, -apple-system, sans-serif; color: var(--ink); background: var(--bg); line-height: 1.6; }
+  header { background: #fff; border-bottom: 1px solid #dceeee; }
+  .nav { max-width: 900px; margin: auto; display: flex; justify-content: space-between; align-items: center; padding: 16px 24px; }
+  .nav span { font-weight: 800; color: var(--accent-dark); }
+  .nav a { color: var(--accent); text-decoration: none; font-weight: 600; }
+  .wrap { max-width: 600px; margin: auto; padding: 48px 24px 80px; }
+  h1 { font-size: 2rem; margin-bottom: 8px; }
+  .intro { color: var(--muted); margin-bottom: 32px; }
+  form { background: #fff; border: 1px solid #dceeee; border-radius: var(--radius); padding: 32px; }
+  label { display: block; font-weight: 600; margin: 18px 0 6px; font-size: .92rem; }
+  label:first-child { margin-top: 0; }
+  input[type="text"], input[type="email"], textarea {
+    width: 100%; padding: 12px 16px; border: 1px solid #cde4e4; border-radius: 10px;
+    font-family: inherit; font-size: .95rem; background: #fafdfd;
+  }
+  input:focus, textarea:focus { outline: 2px solid var(--accent); border-color: var(--accent); }
+  textarea { min-height: 140px; resize: vertical; }
+  .btn {
+    display: block; width: 100%; margin-top: 28px; padding: 14px; border: none;
+    border-radius: 999px; background: var(--accent); color: #fff;
+    font-weight: 700; font-size: 1rem; cursor: pointer; transition: background .15s;
+  }
+  .btn:hover { background: var(--accent-dark); }
+  .btn:disabled { background: #9ab8b8; cursor: not-allowed; }
+  #retour { margin-top: 16px; font-size: .92rem; text-align: center; }
+  .ok { color: var(--accent-dark); font-weight: 600; }
+  .err { color: #c2410c; font-weight: 600; }
+  footer { text-align: center; padding: 24px; color: var(--muted); font-size: .85rem; }
+  @media (max-width: 600px) { .wrap { padding: 32px 16px 60px; } form { padding: 24px; } }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="nav">
+    <span>Ultra Brest Elite</span>
+    <a href="index.html">← Retour au site</a>
+  </div>
+</header>
+
+<div class="wrap">
+  <h1>Nous contacter</h1>
+  <p class="intro">Une question, une envie d'essayer, un message pour le club ? Écrivez-nous, on répond vite.</p>
+
+  <form id="form-contact" novalidate>
+    <div style="position:absolute;left:-9999px;top:-9999px;" aria-hidden="true">
+      <label for="piege">Ne pas remplir</label>
+      <input type="text" id="piege" name="piege" tabindex="-1" autocomplete="off" />
+    </div>
+
+    <label for="nom">Votre nom *</label>
+    <input type="text" id="nom" required minlength="2" placeholder="Ex. : Marie Dupont" />
+
+    <label for="courriel">Votre e-mail (pour la réponse) *</label>
+    <input type="email" id="courriel" required placeholder="marie@exemple.fr" />
+
+    <label for="sujet">Sujet</label>
+    <input type="text" id="sujet" placeholder="Ex. : Je veux tester le club" />
+
+    <label for="message">Votre message *</label>
+    <textarea id="message" required minlength="10" placeholder="Bonjour, je souhaite..."></textarea>
+
+    <button type="submit" class="btn" id="btn-envoyer">Envoyer le message</button>
+    <p id="retour"></p>
+  </form>
+</div>
+
+<footer>© 2026 Ultra Brest Elite · Brest, Finistère · #CourirOuMourir</footer>
+
+<script>
+  var heureCharge = Date.now();
+  var derniereEnvoi = parseInt(sessionStorage.getItem('ube-contact-time') || '0', 10);
+  var form = document.getElementById('form-contact');
+  var retour = document.getElementById('retour');
+
+  form.addEventListener('submit', function(e) {
+    e.preventDefault();
+
+    var nom = document.getElementById('nom').value.trim();
+    var courriel = document.getElementById('courriel').value.trim();
+    var sujet = document.getElementById('sujet').value.trim();
+    var message = document.getElementById('message').value.trim();
+    var piege = document.getElementById('piege').value.trim();
+
+    retour.className = '';
+    retour.textContent = '';
+
+    // Anti-bot 1 : honeypot
+    if (piege !== '') { retour.className = 'err'; retour.textContent = '⚠️ Envoi refusé.'; return; }
+    // Anti-bot 2 : moins de 3 secondes sur la page
+    if (Date.now() - heureCharge < 3000) { retour.className = 'err'; retour.textContent = '⚠️ Trop rapide : prenez le temps de remplir le formulaire.'; return; }
+    // Anti-bot 3 : rate-limiting 30 s
+    if (Date.now() - derniereEnvoi < 30000) {
+      var attente = Math.ceil((30000 - (Date.now() - derniereEnvoi)) / 1000);
+      retour.className = 'err'; retour.textContent = '⚠️ Réessayez dans ' + attente + ' s.'; return;
+    }
+
+    // Validation des champs
+    if (nom.length < 2) { retour.className = 'err'; retour.textContent = '⚠️ Indiquez votre nom.'; return; }
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(courriel)) { retour.className = 'err'; retour.textContent = '⚠️ Adresse e-mail invalide.'; return; }
+    if (message.length < 10) { retour.className = 'err'; retour.textContent = '⚠️ Votre message doit contenir au moins 10 caractères.'; return; }
+
+    // Construction du mail (destinataire jamais exposé dans le HTML)
+    var dest = atob('Y29udGFjdEB1bHRyYWJyZXN0ZWxpdGUuZnI=');
+    var sujetFinal = '[Site UBE] ' + (sujet || 'Message de ' + nom);
+    var corps = 'Nom : ' + nom + '\nE-mail : ' + courriel + '\n\n' + message;
+
+    derniereEnvoi = Date.now();
+    sessionStorage.setItem('ube-contact-time', String(derniereEnvoi));
+
+    var btn = document.getElementById('btn-envoyer');
+    btn.disabled = true;
+    btn.textContent = '⏳ Ouverture de votre messagerie...';
+
+    window.location.href = 'mailto:' + dest + '?subject=' + encodeURIComponent(sujetFinal) + '&body=' + encodeURIComponent(corps);
+
+    retour.className = 'ok';
+    retour.textContent = '✓ Votre logiciel de messagerie s\'est ouvert avec le message pré-rempli. Cliquez sur Envoyer pour nous le transmettre.';
+
+    setTimeout(function() { btn.disabled = false; btn.textContent = 'Envoyer le message'; }, 4000);
+  });
+</script>
+
+</body>
+</html>
