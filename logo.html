@@ -52,6 +52,12 @@
 
   function lancerMusique() {
     if (musiqueOn) return;
+    if (localStorage.getItem('ube-consent') !== 'oui') {
+      alert('La musique utilise un lecteur YouTube qui peut déposer des cookies.\nAcceptez les cookies dans le bandeau en bas de page pour l\'activer.');
+      var b = document.getElementById('bandeau-cookies');
+      if (b) b.style.display = 'block';
+      return;
+    }
     musiqueOn = true;
     var iframe = document.createElement('iframe');
     iframe.src = 'https://www.youtube.com/embed/-JqL2WIkaB4?autoplay=1&loop=1&playlist=-JqL2WIkaB4&enablejsapi=1';
