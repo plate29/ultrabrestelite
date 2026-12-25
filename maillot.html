@@ -88,7 +88,7 @@
     </ul>
     <p class="sizes">Tailles : <b>S · M · L · XL</b> — taille normale, l'article a tendance à tailler légèrement grand.</p>
     <p class="note" style="margin-top: 0; margin-bottom: 24px;">Entretien : lavage délicat à 30°, sans adoucissant, ne jamais repasser.</p>
-    <a class="btn" href="mailto:contact@ultrabrestelite.fr?subject=Pré-commande maillot officiel UBE&body=Bonjour, je souhaite pré-commander le maillot officiel UBE.%0D%0A%0D%0ATaille souhaitée : %0D%0ANom : %0D%0APrénom : ">Pré-commander par mail</a>
+    <a class="btn" href="mailto:Nous contacter?subject=Pré-commande maillot officiel UBE&body=Bonjour, je souhaite pré-commander le maillot officiel UBE.%0D%0A%0D%0ATaille souhaitée : %0D%0ANom : %0D%0APrénom : ">Pré-commander par mail</a>
     <p class="note">Prix communiqué lors de la confirmation de pré-commande. Retrait aux entraînements ou livraison locale.</p>
   </div>
 </div>
@@ -149,5 +149,13 @@
   } catch (e) {}
 </script>
 
+<script>
+  document.querySelectorAll('[data-mail]').forEach(function(el) {
+    el.addEventListener('click', function(e) {
+      e.preventDefault();
+      window.location.href = 'mailto:' + atob(this.getAttribute('data-mail'));
+    });
+  });
+</script>
 </body>
 </html>
