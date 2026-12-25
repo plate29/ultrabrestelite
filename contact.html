@@ -62,16 +62,16 @@
     </div>
 
     <label for="nom">Votre nom *</label>
-    <input type="text" id="nom" required minlength="2" placeholder="Ex. : Marie Dupont" />
+    <input type="text" id="nom" required minlength="2" maxlength="100" placeholder="Ex. : Marie Dupont" />
 
     <label for="courriel">Votre e-mail (pour la réponse) *</label>
-    <input type="email" id="courriel" required placeholder="marie@exemple.fr" />
+    <input type="email" id="courriel" required maxlength="254" placeholder="marie@exemple.fr" />
 
     <label for="sujet">Sujet</label>
-    <input type="text" id="sujet" placeholder="Ex. : Je veux tester le club" />
+    <input type="text" id="sujet" maxlength="200" placeholder="Ex. : Je veux tester le club" />
 
     <label for="message">Votre message *</label>
-    <textarea id="message" required minlength="10" placeholder="Bonjour, je souhaite..."></textarea>
+    <textarea id="message" required minlength="10" maxlength="2000" placeholder="Bonjour, je souhaite..."></textarea>
 
     <button type="submit" class="btn" id="btn-envoyer">Envoyer directement</button>
     <p id="retour"></p>
@@ -112,10 +112,12 @@
     if (piege !== '') { retour.className = 'err'; retour.textContent = 'Envoi refusé.'; return; }
     // Anti-bot 2 : moins de 3 secondes sur la page
     if (Date.now() - heureCharge < 3000) { retour.className = 'err'; retour.textContent = '⚠️ Trop rapide : prenez le temps de remplir le formulaire.'; return; }
-    // Anti-bot 3 : rate-limiting 30 s
-    if (Date.now() - derniereEnvoi < 30000) {
-      var attente = Math.ceil((30000 - (Date.now() - derniereEnvoi)) / 1000);
-      retour.className = 'err'; retour.textContent = '⚠️ Réessayez dans ' + attente + ' s.'; return;
+    // Anti-bot 3 : rate-limiting progressif (30s, puis 2min, puis 5min)
+    var nbEnvois = parseInt(sessionStorage.getItem('ube-envois') || '0', 10);
+    var cooldown = nbEnvois >= 3 ? 300000 : (nbEnvois >= 2 ? 120000 : 30000);
+    if (Date.now() - derniereEnvoi < cooldown) {
+      var attente = Math.ceil((cooldown - (Date.now() - derniereEnvoi)) / 1000);
+      retour.className = 'err'; retour.textContent = '⚠️ Réessayez dans ' + (attente > 90 ? Math.ceil(attente / 60) + ' min' : attente + ' s') + '.'; return;
     }
 
     // Validation
@@ -123,10 +125,24 @@
     if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(courriel)) { retour.className = 'err'; retour.textContent = '⚠️ Adresse e-mail invalide.'; return; }
     if (message.length < 10) { retour.className = 'err'; retour.textContent = '⚠️ Votre message doit contenir au moins 10 caractères.'; return; }
 
+    // Anti-spam 4 : analyse du contenu
+    var urls = (message.match(/https?:\/\/[^\s]+/gi) || []).length;
+    if (urls > 3) { retour.className = 'err'; retour.textContent = '⚠️ Trop de liens dans le message (max 3).'; return; }
+    var lettres = message.replace(/[^a-zA-Zàâäéèêëîïôöùûüç]/g, '');
+    if (lettres.length > 20) {
+      var maj = (message.match(/[A-ZÀÂÄÉÈÊËÎÏÔÖÙÛÜ]/g) || []).length;
+      if (maj / lettres.length > 0.7) { retour.className = 'err'; retour.textContent = '⚠️ Évitez d\'écrire tout en majuscules.'; return; }
+    }
+    if (/(.)\1{9,}/.test(message)) { retour.className = 'err'; retour.textContent = '⚠️ Répétition anormale de caractères.'; return; }
+    if (/\b(viagra|casino|crypto.?invest|bitcoin.?profit|seo.?service|click.?here|fast.?loan)\b/i.test(message + ' ' + sujet)) {
+      retour.className = 'err'; retour.textContent = '⚠️ Contenu non autorisé.'; return;
+    }
+
     // Envoi direct via FormSubmit (sans ouvrir la messagerie)
     var dest = atob('Y29udGFjdEB1bHRyYWJyZXN0ZWxpdGUuZnI=');
     derniereEnvoi = Date.now();
     sessionStorage.setItem('ube-contact-time', String(derniereEnvoi));
+    sessionStorage.setItem('ube-envois', String(nbEnvois + 1));
 
     btn.disabled = true;
     btn.textContent = '⏳ Envoi en cours...';
