@@ -187,7 +187,8 @@
       var d0 = document.getElementById('f-date').value || aujourdhui();
       var resume0 = 'ACTUALITÉ UBE\nDate : ' + dateAffichee(d0) + '\nTitre : ' + (t || '(sans titre)') + '\nTexte : ' + (x || '(texte vide)') + '\nMise en avant : ' + (document.getElementById('f-avant').checked ? 'oui' : 'non');
       var sujet0 = 'Proposition d\'actualité site UBE : ' + (t || 'sans titre');
-      window.location.href = 'mailto:contact@ultrabrestelite.fr?subject=' + encodeURIComponent(sujet0) + '&body=' + encodeURIComponent(resume0);
+      var dest = atob('Y29udGFjdEB1bHRyYWJyZXN0ZWxpdGUuZnI=');
+      window.location.href = 'mailto:' + dest + '?subject=' + encodeURIComponent(sujet0) + '&body=' + encodeURIComponent(resume0);
       ok.textContent = '✓ Aucun jeton renseigné : un mail de proposition pré-rempli vient de s\'ouvrir. Envoyez-le pour mettre la news en ligne.';
       return;
     }
