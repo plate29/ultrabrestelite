@@ -3,7 +3,6 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<!-- En-têtes de sécurité (équivalents meta des HTTP headers) -->
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https://raw.githubusercontent.com; connect-src 'self' https://api.github.com https://abacus.jasoncameron.dev; font-src 'self'; frame-src https://www.youtube.com https://www.youtube-nocookie.com; object-src 'none'; base-uri 'self'; frame-ancestors 'self'; form-action 'self'" />
 <meta name="referrer" content="strict-origin-when-cross-origin" />
 <meta http-equiv="Permissions-Policy" content="camera=(), microphone=(), geolocation=(), payment=(), usb=()" />
@@ -26,7 +25,6 @@
   "alternateName": "UBE",
   "url": "https://ultrabrestelite.fr/",
   "description": "Club de course à pied et d'ultra-trail à Brest. Du jogging dominical à l'ultra-finistérien, on s'entraîne ensemble.",
-  "email": "contact@ultrabrestelite.fr",
   "sameAs": [
     "https://www.instagram.com/ultrabrestelite_ube",
     "https://www.strava.com/clubs/1221269"
@@ -348,13 +346,13 @@
     <div style="display: flex; justify-content: center; align-items: center; gap: 12px; flex-wrap: wrap; margin-bottom: 18px;">
       <a href="https://www.instagram.com/ultrabrestelite_ube" target="_blank" rel="noopener" style="display: inline-flex; align-items: center; gap: 8px; text-decoration: none; background: linear-gradient(45deg, #f09433, #e6683c, #dc2743, #cc2366, #bc1888); color: #fff; font-weight: 700; font-size: .9rem; padding: 12px 22px; border-radius: 999px; transition: transform .15s;">📸 Suivez-nous sur Instagram</a>
       <a href="https://www.strava.com/clubs/1221269" target="_blank" rel="noopener" style="display: inline-flex; align-items: center; gap: 8px; text-decoration: none; background: #fc5200; color: #fff; font-weight: 700; font-size: .9rem; padding: 12px 22px; border-radius: 999px; transition: transform .15s;">🏃 Rejoignez-nous sur Strava</a>
-      <a href="mailto:contact@ultrabrestelite.fr" style="display: inline-flex; align-items: center; gap: 8px; text-decoration: none; background: rgba(255,255,255,.15); border: 2px solid rgba(255,255,255,.5); color: #fff; font-weight: 700; font-size: .9rem; padding: 12px 22px; border-radius: 999px; transition: transform .15s;">✉️ Nous contacter</a>
+      <a href="#" data-mail="Y29udGFjdEB1bHRyYWJyZXN0ZWxpdGUuZnI=" style="display: inline-flex; align-items: center; gap: 8px; text-decoration: none; background: rgba(255,255,255,.15); border: 2px solid rgba(255,255,255,.5); color: #fff; font-weight: 700; font-size: .9rem; padding: 12px 22px; border-radius: 999px; transition: transform .15s; cursor: pointer;">✉️ Nous contacter</a>
     </div>
   </div>
 </section>
 
 <footer>
-  © 2026 Ultra Brest Elite · Brest, Finistère · contact@ultrabrestelite.fr · <a href="https://www.instagram.com/ultrabrestelite_ube" target="_blank" rel="noopener" style="color: var(--accent-dark); font-weight: 700;">Instagram</a> · <a href="https://www.strava.com/clubs/1221269" target="_blank" rel="noopener" style="color: #fc5200; font-weight: 700;">Strava</a> · #CourirOuMourir
+  © 2026 Ultra Brest Elite · Brest, Finistère · <a href="#" data-mail="Y29udGFjdEB1bHRyYWJyZXN0ZWxpdGUuZnI=" style="color: var(--accent-dark); font-weight: 700; cursor: pointer;">Nous contacter</a> · <a href="https://www.instagram.com/ultrabrestelite_ube" target="_blank" rel="noopener" style="color: var(--accent-dark); font-weight: 700;">Instagram</a> · <a href="https://www.strava.com/clubs/1221269" target="_blank" rel="noopener" style="color: #fc5200; font-weight: 700;">Strava</a> · #CourirOuMourir
 </footer>
 
 <script>
@@ -389,6 +387,15 @@
       document.getElementById('news-list').innerHTML = triees.map(carteNews).join('');
     })
     .catch(function() { /* fallback : news integrees affichees */ });
+</script>
+<script>
+  // Obfuscation e-mail : reconstruit l'adresse au clic, invisible pour les robots
+  document.querySelectorAll('[data-mail]').forEach(function(el) {
+    el.addEventListener('click', function(e) {
+      e.preventDefault();
+      window.location.href = 'mailto:' + atob(this.getAttribute('data-mail'));
+    });
+  });
 </script>
 <script>
   const burger = document.getElementById('burger');
