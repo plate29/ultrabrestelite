@@ -371,5 +371,26 @@
   } catch (e) {}
 </script>
 
+
+<!-- Bandeau cookies -->
+<div id="bandeau-cookies" style="display:none; position:fixed; bottom:0; left:0; right:0; background:#fff; border-top:1px solid #dceeee; padding:14px 20px; z-index:9999; box-shadow:0 -4px 20px rgba(0,0,0,.08);">
+  <div style="max-width:900px; margin:auto; display:flex; align-items:center; gap:14px; flex-wrap:wrap; font-size:.88rem;">
+    <p style="flex:1; margin:0; min-width:250px; color:#1c2530;">🍪 <strong>Ce site ne dépose aucun cookie.</strong> Seule la musique de la page Logo (lecteur YouTube) peut en déposer si vous l'activez. <a href="confidentialite.html" style="color:#007878; font-weight:600;">Détails</a></p>
+    <div style="display:flex; gap:8px;">
+      <button id="btn-consent-ok" style="background:#00a6a6; color:#fff; border:none; padding:9px 18px; border-radius:999px; font-weight:700; cursor:pointer;">Accepter</button>
+      <button id="btn-consent-non" style="background:transparent; color:#5b7078; border:1px solid #cde4e4; padding:9px 18px; border-radius:999px; font-weight:600; cursor:pointer;">Continuer sans</button>
+    </div>
+  </div>
+</div>
+<script>
+(function(){
+  var b = document.getElementById('bandeau-cookies');
+  if (b && !localStorage.getItem('ube-consent')) b.style.display = 'block';
+  var ok = document.getElementById('btn-consent-ok');
+  var non = document.getElementById('btn-consent-non');
+  if (ok) ok.addEventListener('click', function(){ localStorage.setItem('ube-consent','oui'); b.style.display='none'; });
+  if (non) non.addEventListener('click', function(){ localStorage.setItem('ube-consent','non'); b.style.display='none'; });
+})();
+</script>
 </body>
 </html>
