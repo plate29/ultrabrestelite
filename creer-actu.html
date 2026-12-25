@@ -159,6 +159,7 @@
     var admin = document.getElementById('f-admin').checked;
     if (admin && !jeton) { ok.textContent = '⚠️ Mode admin : renseignez le jeton pour publier directement.'; return; }
     if (!admin) {
+      if (!t && !x) { ok.textContent = '⚠️ Écrivez au moins un titre ou un texte avant de proposer votre actualité.'; return; }
       var d0 = document.getElementById('f-date').value || aujourdhui();
       var resume0 = 'ACTUALITÉ UBE\nDate : ' + dateAffichee(d0) + '\nTitre : ' + (t || '(sans titre)') + '\nTexte : ' + (x || '(texte vide)') + '\nMise en avant : ' + (document.getElementById('f-avant').checked ? 'oui' : 'non');
       var sujet0 = 'Proposition d\'actualité site UBE : ' + (t || 'sans titre');
