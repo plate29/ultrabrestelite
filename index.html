@@ -360,6 +360,7 @@
     return parseInt(p[2],10) + ' ' + MOIS_FR[parseInt(p[1],10)-1] + ' ' + p[0];
   }
   function echap(s) { var d = document.createElement('div'); d.textContent = s; return d.innerHTML; }
+  function urlSur(u) { return /^(https?:|mailto:|data:image\/)/i.test(String(u || '')); }
   function carteNews(n) {
     var styleCarte = n.avant ? 'border: 2px solid var(--accent); background: #f0fbfb;' : '';
     var balise = n.page && !n.lien ? 'a' : 'div';
@@ -367,9 +368,9 @@
     var html = '<' + balise + ' class="news-item"' + (styleCarte ? ' style="' + styleCarte + '"' : '') + (balise === 'a' ? ' href="' + echap(n.page) + '"' : '') + '>';
     html += '<span class="news-date">' + echap(dateAffichee(n.date)) + '</span>';
     html += '<div>';
-    if (n.image) html += '<img src="' + echap(n.image) + '" alt="Illustration" style="width:100%;max-height:280px;object-fit:cover;border-radius:10px;margin-bottom:10px;" />';
+    if (n.image && urlSur(n.image)) html += '<img src="' + echap(n.image) + '" alt="Illustration" style="width:100%;max-height:280px;object-fit:cover;border-radius:10px;margin-bottom:10px;" />';
     html += '<h3>' + echap(n.titre) + '</h3><p>' + echap(n.texte);
-    if (n.lien) html += ' <a href="' + echap(n.lien) + '" target="_blank" rel="noopener" style="color: var(--accent-dark); font-weight: 600;">' + echap(n.lienTexte || n.lien) + '</a>';
+    if (n.lien && urlSur(n.lien)) html += ' <a href="' + echap(n.lien) + '" target="_blank" rel="noopener" style="color: var(--accent-dark); font-weight: 600;">' + echap(n.lienTexte || n.lien) + '</a>';
     html += '</p>';
     if (n.page && balise === 'a') html += '<p style="margin-top:8px;"><span style="color: var(--accent-dark); font-weight: 700; font-size: .9rem;">Lire l\'article \u2192</span></p>';
     if (n.page && balise === 'div') html += '<p style="margin-top:8px;"><a href="' + echap(n.page) + '" style="color: var(--accent-dark); font-weight: 700; font-size: .9rem;">Lire l\'article \u2192</a></p>';
