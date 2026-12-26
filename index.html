@@ -251,37 +251,87 @@
   </table>
 
   <!-- Widget météo Brest (Open-Meteo : gratuit, sans clé, sans cookie) -->
-  <div id="meteo-brest" style="background:#fff; border:1px solid #dceeee; border-radius:14px; padding:20px 24px; margin-top:20px; display:flex; align-items:center; gap:18px; flex-wrap:wrap;">
-    <div id="meteo-icone" style="font-size:2.2rem;">🌤️</div>
-    <div style="flex:1; min-width:200px;">
-      <div style="font-weight:700; font-size:.95rem; color:var(--accent-dark); margin-bottom:2px;">Météo maintenant à Brest</div>
-      <div id="meteo-details" style="font-size:.88rem; color:var(--muted);">Chargement...</div>
+  <div id="meteo-brest" style="background:#fff; border:1px solid #dceeee; border-radius:14px; padding:20px 24px; margin-top:20px;">
+    <div style="font-weight:700; font-size:.95rem; color:var(--accent-dark); margin-bottom:14px;">🌤️ Météo à Brest</div>
+    <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(110px, 1fr)); gap:10px;">
+      <div style="text-align:center; background:#f6fbfb; border-radius:10px; padding:12px 6px;">
+        <div style="font-size:.75rem; font-weight:700; color:var(--accent-dark);" id="m0-label">Maintenant</div>
+        <div style="font-size:1.6rem;" id="m0-icone">⏳</div>
+        <div style="font-size:1.3rem; font-weight:800;" id="m0-temp">--°</div>
+        <div style="font-size:.72rem; color:var(--muted);" id="m0-details">·</div>
+      </div>
+      <div style="text-align:center; background:#f6fbfb; border-radius:10px; padding:12px 6px;">
+        <div style="font-size:.75rem; font-weight:700; color:var(--accent-dark);" id="m6-label">+6h</div>
+        <div style="font-size:1.6rem;" id="m6-icone">⏳</div>
+        <div style="font-size:1.3rem; font-weight:800;" id="m6-temp">--°</div>
+        <div style="font-size:.72rem; color:var(--muted);" id="m6-details">·</div>
+      </div>
+      <div style="text-align:center; background:#f6fbfb; border-radius:10px; padding:12px 6px;">
+        <div style="font-size:.75rem; font-weight:700; color:var(--accent-dark);" id="m12-label">+12h</div>
+        <div style="font-size:1.6rem;" id="m12-icone">⏳</div>
+        <div style="font-size:1.3rem; font-weight:800;" id="m12-temp">--°</div>
+        <div style="font-size:.72rem; color:var(--muted);" id="m12-details">·</div>
+      </div>
+      <div style="text-align:center; background:#f6fbfb; border-radius:10px; padding:12px 6px;">
+        <div style="font-size:.75rem; font-weight:700; color:var(--accent-dark);" id="m24-label">+24h</div>
+        <div style="font-size:1.6rem;" id="m24-icone">⏳</div>
+        <div style="font-size:1.3rem; font-weight:800;" id="m24-temp">--°</div>
+        <div style="font-size:.72rem; color:var(--muted);" id="m24-details">·</div>
+      </div>
     </div>
-    <div id="meteo-temp" style="font-size:1.8rem; font-weight:800; color:var(--ink);">--°</div>
+    <p id="meteo-conseil" style="font-size:.85rem; color:var(--muted); margin:12px 0 0; text-align:center;"></p>
   </div>
-  <p id="meteo-conseil" style="font-size:.85rem; color:var(--muted); margin-top:10px; text-align:center;"></p>
 
   <script>
   (function(){
-    fetch('https://api.open-meteo.com/v1/forecast?latitude=48.3904&longitude=-4.4861&current=temperature_2m,apparent_temperature,precipitation,wind_speed_10m,weather_code&timezone=Europe/Paris')
+    fetch('https://api.open-meteo.com/v1/forecast?latitude=48.3904&longitude=-4.4861&hourly=temperature_2m,precipitation_probability,wind_speed_10m,weather_code&timezone=Europe/Paris&forecast_days=2')
     .then(function(r){ return r.json(); })
     .then(function(d){
-      var c = d.current;
-      var code = c.weather_code;
-      var icone = code === 0 ? '☀️' : code <= 3 ? '🌤️' : code <= 48 ? '🌫️' : code <= 57 ? '🌦️' : code <= 67 ? '🌧️' : code <= 77 ? '🌨️' : code <= 82 ? '🌧️' : '⛈️';
-      document.getElementById('meteo-icone').textContent = icone;
-      document.getElementById('meteo-temp').textContent = Math.round(c.temperature_2m) + '°';
-      var details = Math.round(c.apparent_temperature) + '° ressentis · ' + (c.precipitation > 0 ? c.precipitation + ' mm de pluie' : 'pas de pluie') + ' · vent ' + Math.round(c.wind_speed_10m) + ' km/h';
-      document.getElementById('meteo-details').textContent = details;
+      function iconeMeteo(code) {
+        if (code === 0) return '☀️';
+        if (code <= 3) return '🌤️';
+        if (code <= 48) return '🌫️';
+        if (code <= 57) return '🌦️';
+        if (code <= 67) return '🌧️';
+        if (code <= 77) return '🌨️';
+        if (code <= 82) return '🌧️';
+        return '⛈️';
+      }
+      var maintenant = new Date();
+      var heures = d.hourly.time;
+      var idx = 0;
+      for (var i = 0; i < heures.length; i++) {
+        if (new Date(heures[i]) <= maintenant) idx = i;
+        else break;
+      }
+      function afficher(s, j, label) {
+        if (j >= heures.length) j = heures.length - 1;
+        var t = new Date(heures[j]);
+        var h = t.getHours();
+        document.getElementById('m' + s + '-label').textContent = label || (h === 0 ? 'Minuit' : h + 'h');
+        document.getElementById('m' + s + '-icone').textContent = iconeMeteo(d.hourly.weather_code[j]);
+        document.getElementById('m' + s + '-temp').textContent = Math.round(d.hourly.temperature_2m[j]) + '°';
+        document.getElementById('m' + s + '-details').textContent = d.hourly.precipitation_probability[j] + '% pluie · ' + Math.round(d.hourly.wind_speed_10m[j]) + ' km/h';
+      }
+      afficher('0', idx, 'Maintenant');
+      afficher('6', idx + 6, '');
+      afficher('12', idx + 12, '');
+      var j24 = Math.min(idx + 24, heures.length - 1);
+      var t24 = new Date(heures[j24]);
+      afficher('24', j24, 'Demain ' + (t24.getHours() === 0 ? 'minuit' : t24.getHours() + 'h'));
+      var i6 = Math.min(idx + 6, heures.length - 1);
+      var temp6 = d.hourly.temperature_2m[i6];
+      var pluie6 = d.hourly.precipitation_probability[i6];
+      var vent6 = d.hourly.wind_speed_10m[i6];
       var conseil = '';
-      if (c.precipitation > 2) { conseil = "🌧️ Il pleut sur Brest : prévoyez une casquette ou une veste légère pour la sortie."; }
-      else if (c.wind_speed_10m > 40) { conseil = "💨 Vent fort aujourd'hui : filez-vous derrière un copain sur les portions exposées !"; }
-      else if (c.temperature_2m < 5) { conseil = "🧣 Froid ce soir : gants et sous-couche recommandés pour l'entraînement."; }
-      else if (c.temperature_2m > 25) { conseil = "🥤 Chaud aujourd'hui : hydratez-vous bien avant et pendant la sortie."; }
-      else { conseil = "👍 Conditions idéales pour courir : à ce soir à l'entraînement !"; }
+      if (pluie6 > 60) { conseil = "🌧️ Pluie probable dans 6h : prévoyez une veste légère pour la sortie."; }
+      else if (vent6 > 40) { conseil = "💨 Vent fort prévu : filez-vous derrière un copain sur les portions exposées !"; }
+      else if (temp6 < 5) { conseil = "🧣 Froid prévu : gants et sous-couche recommandés pour l'entraînement."; }
+      else if (temp6 > 25) { conseil = "🥤 Chaud prévu : hydratez-vous bien avant et pendant la sortie."; }
+      else { conseil = "👍 Bonnes conditions pour courir dans 6h : à très vite !"; }
       document.getElementById('meteo-conseil').textContent = conseil;
     })
-    .catch(function(){ document.getElementById('meteo-details').textContent = 'Météo momentanément indisponible'; });
+    .catch(function(){ document.getElementById('m0-details').textContent = 'Météo momentanément indisponible'; });
   })();
   </script>
 </section>
