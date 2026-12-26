@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https://raw.githubusercontent.com; connect-src 'self' https://api.github.com https://abacus.jasoncameron.dev; font-src 'self'; frame-src https://www.youtube.com https://www.youtube-nocookie.com; object-src 'none'; base-uri 'self'; frame-ancestors 'self'; form-action 'self'; upgrade-insecure-requests" />
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https://raw.githubusercontent.com; connect-src 'self' https://api.github.com https://abacus.jasoncameron.dev https://api.open-meteo.com; font-src 'self'; frame-src https://www.youtube.com https://www.youtube-nocookie.com; object-src 'none'; base-uri 'self'; frame-ancestors 'self'; form-action 'self'; upgrade-insecure-requests" />
 <meta name="referrer" content="strict-origin-when-cross-origin" />
 <meta http-equiv="Permissions-Policy" content="camera=(), microphone=(), geolocation=(), payment=(), usb=()" />
 <meta name="description" content="Ultra Brest Elite (UBE), club de course à pied et d'ultra-trail à Brest : entraînements tous niveaux, calendrier des trails bretons 2027, maillot officiel et actualités du club." />
@@ -199,6 +199,31 @@
     <div class="card"><div class="icon">⏱️</div><h3>Séances fractionnées</h3><p>VMA et seuil sur piste, encadrées par des entraîneurs diplômés.</p></div>
     <div class="card"><div class="icon">🌙</div><h3>Running nocturne</h3><p>Sorties conviviales en ville après le travail, frontale obligatoire !</p></div>
   </div>
+
+  <!-- Section GR34 -->
+  <div style="background:linear-gradient(135deg,#00a6a6 0%,#007878 100%); border-radius:18px; padding:32px; margin-top:32px; color:#fff;">
+    <div style="display:flex; align-items:center; gap:16px; flex-wrap:wrap; margin-bottom:16px;">
+      <span style="font-size:2.2rem;">🌊</span>
+      <div>
+        <h3 style="font-size:1.25rem; margin:0; font-weight:800;">Le GR34, notre terrain de jeu</h3>
+        <p style="margin:4px 0 0; font-size:.9rem; opacity:.9;">Le sentier des douaniers, plus de 2 000 km de côtes bretonnes à courir depuis Brest.</p>
+      </div>
+    </div>
+    <div style="display:flex; gap:12px; flex-wrap:wrap;">
+      <div style="flex:1; min-width:180px; background:rgba(255,255,255,.12); border-radius:12px; padding:16px;">
+        <strong style="font-size:.92rem;">📍 Où ?</strong>
+        <p style="font-size:.85rem; margin:6px 0 0; opacity:.95;">Presqu'île de Crozon, Pointe Saint-Mathieu, caps de la rade, aber Wrac'h... Les plus beaux kilomètres de Bretagne.</p>
+      </div>
+      <div style="flex:1; min-width:180px; background:rgba(255,255,255,.12); border-radius:12px; padding:16px;">
+        <strong style="font-size:.92rem;">🏃 Quand ?</strong>
+        <p style="font-size:.85rem; margin:6px 0 0; opacity:.95;">Samedi matin (9h-12h) : notre sortie trail hebdomadaire sur les sentiers côtiers.</p>
+      </div>
+      <div style="flex:1; min-width:180px; background:rgba(255,255,255,.12); border-radius:12px; padding:16px;">
+        <strong style="font-size:.92rem;">🎯 Pourquoi ?</strong>
+        <p style="font-size:.85rem; margin:6px 0 0; opacity:.95;">Le meilleur terrain pour préparer les ultras : dénivelé, technique, mental et paysages à couper le souffle.</p>
+      </div>
+    </div>
+  </div>
 </section>
 
 <section id="club" style="padding-top:0">
@@ -224,6 +249,41 @@
       <tr><td>Dimanche</td><td>9h00 – 11h00</td><td><span class="tag tag-route">Sortie longue</span></td><td>La Penfeld</td></tr>
     </tbody>
   </table>
+
+  <!-- Widget météo Brest (Open-Meteo : gratuit, sans clé, sans cookie) -->
+  <div id="meteo-brest" style="background:#fff; border:1px solid #dceeee; border-radius:14px; padding:20px 24px; margin-top:20px; display:flex; align-items:center; gap:18px; flex-wrap:wrap;">
+    <div id="meteo-icone" style="font-size:2.2rem;">🌤️</div>
+    <div style="flex:1; min-width:200px;">
+      <div style="font-weight:700; font-size:.95rem; color:var(--accent-dark); margin-bottom:2px;">Météo maintenant à Brest</div>
+      <div id="meteo-details" style="font-size:.88rem; color:var(--muted);">Chargement...</div>
+    </div>
+    <div id="meteo-temp" style="font-size:1.8rem; font-weight:800; color:var(--ink);">--°</div>
+  </div>
+  <p id="meteo-conseil" style="font-size:.85rem; color:var(--muted); margin-top:10px; text-align:center;"></p>
+
+  <script>
+  (function(){
+    fetch('https://api.open-meteo.com/v1/forecast?latitude=48.3904&longitude=-4.4861&current=temperature_2m,apparent_temperature,precipitation,wind_speed_10m,weather_code&timezone=Europe/Paris')
+    .then(function(r){ return r.json(); })
+    .then(function(d){
+      var c = d.current;
+      var code = c.weather_code;
+      var icone = code === 0 ? '☀️' : code <= 3 ? '🌤️' : code <= 48 ? '🌫️' : code <= 57 ? '🌦️' : code <= 67 ? '🌧️' : code <= 77 ? '🌨️' : code <= 82 ? '🌧️' : '⛈️';
+      document.getElementById('meteo-icone').textContent = icone;
+      document.getElementById('meteo-temp').textContent = Math.round(c.temperature_2m) + '°';
+      var details = Math.round(c.apparent_temperature) + '° ressentis · ' + (c.precipitation > 0 ? c.precipitation + ' mm de pluie' : 'pas de pluie') + ' · vent ' + Math.round(c.wind_speed_10m) + ' km/h';
+      document.getElementById('meteo-details').textContent = details;
+      var conseil = '';
+      if (c.precipitation > 2) { conseil = "🌧️ Il pleut sur Brest : prévoyez une casquette ou une veste légère pour la sortie."; }
+      else if (c.wind_speed_10m > 40) { conseil = "💨 Vent fort aujourd'hui : filez-vous derrière un copain sur les portions exposées !"; }
+      else if (c.temperature_2m < 5) { conseil = "🧣 Froid ce soir : gants et sous-couche recommandés pour l'entraînement."; }
+      else if (c.temperature_2m > 25) { conseil = "🥤 Chaud aujourd'hui : hydratez-vous bien avant et pendant la sortie."; }
+      else { conseil = "👍 Conditions idéales pour courir : à ce soir à l'entraînement !"; }
+      document.getElementById('meteo-conseil').textContent = conseil;
+    })
+    .catch(function(){ document.getElementById('meteo-details').textContent = 'Météo momentanément indisponible'; });
+  })();
+  </script>
 </section>
 
 <section id="calendrier" style="padding-top:0">
