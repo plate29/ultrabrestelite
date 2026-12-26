@@ -1,0 +1,133 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Ultra Brest Elite//Calendrier 2027//FR
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:Ultra Brest Elite
+X-WR-CALDESC:Entraînements et sorties du club Ultra Brest Elite (Brest)
+X-WR-TIMEZONE:Europe/Paris
+
+BEGIN:VEVENT
+UID:ube-mardi@ultrabrestelite.fr
+DTSTAMP:20261226T120000Z
+DTSTART:20270105T183000
+DTEND:20270105T200000
+RRULE:FREQ=WEEKLY;BYDAY=TU
+SUMMARY:Entraînement UBE - mardi soir
+DESCRIPTION:Sortie encadrée du club Ultra Brest Elite. Tous niveaux. Rendez-vous au local du club.
+LOCATION:Brest, Finistère
+END:VEVENT
+
+BEGIN:VEVENT
+UID:ube-jeudi@ultrabrestelite.fr
+DTSTAMP:20261226T120000Z
+DTSTART:20270107T183000
+DTEND:20270107T200000
+RRULE:FREQ=WEEKLY;BYDAY=TH
+SUMMARY:Entraînement UBE - jeudi soir
+DESCRIPTION:Sortie encadrée du club Ultra Brest Elite. Tous niveaux. Rendez-vous au local du club.
+LOCATION:Brest, Finistère
+END:VEVENT
+
+BEGIN:VEVENT
+UID:ube-dimanche@ultrabrestelite.fr
+DTSTAMP:20261226T120000Z
+DTSTART:20270110T090000
+DTEND:20270110T113000
+RRULE:FREQ=WEEKLY;BYDAY=SU
+SUMMARY:Sortie longue UBE - dimanche matin
+DESCRIPTION:Sortie longue distance du club (route ou GR34 selon la météo). Rythme en groupes.
+LOCATION:Brest, Finistère
+END:VEVENT
+
+BEGIN:VEVENT
+UID:ube-utca-2027@ultrabrestelite.fr
+DTSTAMP:20261226T120000Z
+DTSTART:20270228T080000
+DTEND:20270228T180000
+SUMMARY:UTCA - Ultra Tour des Côtes d'Armor
+DESCRIPTION:79,5 km, 52,5 km et 29 km sur les sentiers du Trégor. 10e édition au départ de Lannion.
+LOCATION:Lannion, Côtes-d'Armor
+END:VEVENT
+
+BEGIN:VEVENT
+UID:ube-brest-urban-trail-2027@ultrabrestelite.fr
+DTSTAMP:20261226T120000Z
+DTSTART:20270326T080000
+DTEND:20270328T180000
+SUMMARY:🎯 Brest Urban Trail (Objectif club)
+DESCRIPTION:Le trail urbain de Brest : plus de 10 000 coureurs, épreuves, courses enfants et conférences. La course du club !
+LOCATION:Brest, Finistère
+END:VEVENT
+
+BEGIN:VEVENT
+UID:ube-bretagne-ultra-trail-2027@ultrabrestelite.fr
+DTSTAMP:20261226T120000Z
+DTSTART:20270424T070000
+DTEND:20270424T200000
+SUMMARY:Bretagne Ultra Trail
+DESCRIPTION:112 km, 59 km et 29 km entre terre et mer, du village de Poul-Fétan au port de Doëlan. Inscriptions à partir du 15 janvier.
+LOCATION:Quistinic, Morbihan
+END:VEVENT
+
+BEGIN:VEVENT
+UID:ube-paiens-2027@ultrabrestelite.fr
+DTSTAMP:20261226T120000Z
+DTSTART:20270514T070000
+DTEND:20270514T220000
+SUMMARY:🎯 Ultra Trail des Paiens (Objectif club)
+DESCRIPTION:Trail compétition de 108 km. Point de rendez-vous : Orschwiller. Événement réservé aux membres du club. Vendredi 14 mai à 7h00.
+LOCATION:Orschwiller, Alsace
+END:VEVENT
+
+BEGIN:VEVENT
+UID:ube-gerledan-2027@ultrabrestelite.fr
+DTSTAMP:20261226T120000Z
+DTSTART:20270515T080000
+DTEND:20270516T180000
+SUMMARY:Trail de Guerlédan
+DESCRIPTION:Autoroute du trail breton autour du lac et de l'abbaye de Bon Repos. Accueille les championnats de France de trail 2027.
+LOCATION:Bon Repos sur Blavet, Côtes-d'Armor
+END:VEVENT
+
+BEGIN:VEVENT
+UID:ube-ultra-marin-2027@ultrabrestelite.fr
+DTSTAMP:20261226T120000Z
+DTSTART:20270623T060000
+DTEND:20270627T180000
+SUMMARY:Ultra Marin - Grand Raid du Golfe du Morbihan
+DESCRIPTION:Le grand ultra breton : jusqu'à 175 km et 1 430 m D+ autour du golfe. Inscriptions à anticiper.
+LOCATION:Vannes, Morbihan
+END:VEVENT
+
+BEGIN:VEVENT
+UID:ube-estran-2027@ultrabrestelite.fr
+DTSTAMP:20261226T120000Z
+DTSTART:20270919T090000
+DTEND:20270919T140000
+SUMMARY:Trail de l'Estran (GR34)
+DESCRIPTION:Jusqu'à 32 km sur le sentier des douaniers (GR34), entre estran et chaos granitique.
+LOCATION:Trévou-Tréguignec, Côtes-d'Armor
+END:VEVENT
+
+BEGIN:VEVENT
+UID:ube-infinity-trail-2027@ultrabrestelite.fr
+DTSTAMP:20261226T120000Z
+DTSTART:20271001T080000
+DTEND:20271001T180000
+SUMMARY:Infinity Trail (date à confirmer)
+DESCRIPTION:L'ultra de la presqu'île de Crozon, face à la mer d'Iroise. Camaret-sur-Mer.
+LOCATION:Camaret-sur-Mer, Finistère
+END:VEVENT
+
+BEGIN:VEVENT
+UID:ube-menestrail-2027@ultrabrestelite.fr
+DTSTAMP:20261226T120000Z
+DTSTART:20271205T090000
+DTEND:20271205T150000
+SUMMARY:🎯 Menestrail (Objectif club, date à confirmer)
+DESCRIPTION:Le trail de la cité de caractère médiévale de Moncontour.
+LOCATION:Moncontour, Côtes-d'Armor
+END:VEVENT
+
+END:VCALENDAR
