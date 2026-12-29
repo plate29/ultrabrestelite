@@ -106,6 +106,11 @@
       </div>
       <div class="ok-msg" id="ok-msg"></div>
       
+      <div style="margin-top:36px; padding-top:24px; border-top:1px solid #e0ecec;">
+        <h3 style="font-size:1.05rem; color:var(--accent-dark); margin-bottom:14px;">📋 Vos actualités publiées</h3>
+        <div id="liste-actus" style="font-size:.9rem; color:var(--muted);">Déverrouillez pour voir vos publications.</div>
+      </div>
+      
     </div>
 
     <div>
@@ -166,6 +171,7 @@
         sessionStorage.setItem("ube-admin-ok", "1");
         document.getElementById("porte-admin").style.display = "none";
         document.getElementById("contenu-admin").style.display = "block";
+    listerActus(document.getElementById("f-jeton").value.trim());
       } else {
         echecsMdp++;
         dernierEchec = Date.now();
@@ -229,6 +235,105 @@
 
   var heureCharge = Date.now();
   var derniereSoumission = parseInt(sessionStorage.getItem('ube-derniere-pub') || '0', 10);
+  // ═══ Gestion des actualités existantes ═══
+  var modeEdition = -1;
+  var btnPublier = document.getElementById('btn-publier');
+
+  function listerActus(jeton) {
+    var zone = document.getElementById('liste-actus');
+    zone.textContent = '⏳ Chargement de vos actualités...';
+    fetch('https://api.github.com/repos/plate29/ultrabrestelite/contents/actus.json', {
+      headers: { 'Authorization': 'Bearer ' + jeton, 'Accept': 'application/vnd.github+json' }
+    })
+    .then(function(r) { return r.ok ? r.json() : { content: btoa('[]'), sha: null }; })
+    .then(function(data) {
+      var contenu = '[]';
+      try { contenu = decodeURIComponent(escape(atob((data.content || '').replace(/\n/g, '')))); } catch (e) {}
+      var actus = [];
+      try { actus = JSON.parse(contenu); } catch (e) {}
+      if (!Array.isArray(actus) || actus.length === 0) {
+        zone.textContent = 'Aucune actualité publiée pour le moment.';
+        return;
+      }
+      zone.innerHTML = '';
+      actus.forEach(function(a, i) {
+        var div = document.createElement('div');
+        div.style.cssText = 'display:flex; align-items:center; gap:10px; padding:10px 0; border-bottom:1px solid #eef4f4;';
+        var titre = document.createElement('strong');
+        titre.textContent = (a.avant ? '★ ' : '') + a.titre;
+        titre.style.cssText = 'flex:1; font-size:.9rem; color:var(--ink);';
+        var dateSpan = document.createElement('span');
+        dateSpan.textContent = a.date || '';
+        dateSpan.style.cssText = 'font-size:.8rem; color:var(--muted);';
+        var btnM = document.createElement('button');
+        btnM.textContent = '✏️ Modifier';
+        btnM.style.cssText = 'background:#fff; border:1px solid var(--accent); color:var(--accent-dark); font-size:.8rem; font-weight:700; padding:6px 12px; border-radius:8px; cursor:pointer;';
+        btnM.addEventListener('click', function() { chargerPourEdition(i); });
+        var btnS = document.createElement('button');
+        btnS.textContent = '🗑️';
+        btnS.style.cssText = 'background:#fff; border:1px solid #e0c0c0; color:#c2410c; font-size:.8rem; padding:6px 10px; border-radius:8px; cursor:pointer;';
+        btnS.addEventListener('click', function() { supprimerActu(i, jeton); });
+        div.appendChild(titre);
+        div.appendChild(dateSpan);
+        div.appendChild(btnM);
+        div.appendChild(btnS);
+        zone.appendChild(div);
+      });
+    })
+    .catch(function() { zone.textContent = 'Impossible de charger les actualités (jeton invalide ?).'; });
+  }
+
+  function chargerPourEdition(index) {
+    fetch('https://api.github.com/repos/plate29/ultrabrestelite/contents/actus.json', {
+      headers: { 'Authorization': 'Bearer ' + document.getElementById('f-jeton').value.trim(), 'Accept': 'application/vnd.github+json' }
+    })
+    .then(function(r) { return r.ok ? r.json() : { content: btoa('[]') }; })
+    .then(function(data) {
+      var contenu = '[]';
+      try { contenu = decodeURIComponent(escape(atob((data.content || '').replace(/\n/g, '')))); } catch (e) {}
+      var actus = JSON.parse(contenu);
+      var a = actus[index];
+      if (!a) return;
+      modeEdition = index;
+      document.getElementById('f-titre').value = a.titre || '';
+      document.getElementById('f-texte').value = a.texte || '';
+      document.getElementById('f-date').value = a.date || '';
+      document.getElementById('f-avant').checked = !!a.avant;
+      btnPublier.textContent = '💾 Enregistrer les modifications';
+      majApercu();
+      document.getElementById('f-titre').scrollIntoView({ behavior: 'smooth' });
+    });
+  }
+
+  function supprimerActu(index, jeton) {
+    if (!confirm('Supprimer définitivement cette actualité ?')) return;
+    var api = 'https://api.github.com/repos/plate29/ultrabrestelite/contents/actus.json';
+    fetch(api, { headers: { 'Authorization': 'Bearer ' + jeton, 'Accept': 'application/vnd.github+json' } })
+    .then(function(r) { return r.ok ? r.json() : { content: btoa('[]'), sha: null }; })
+    .then(function(data) {
+      var contenu = '[]';
+      try { contenu = decodeURIComponent(escape(atob((data.content || '').replace(/\n/g, '')))); } catch (e) {}
+      var actus = JSON.parse(contenu);
+      if (!Array.isArray(actus)) actus = [];
+      var titreSuppr = actus[index] ? actus[index].titre : '';
+      actus.splice(index, 1);
+      var payload = { message: 'Suppression actu : ' + titreSuppr, content: btoa(unescape(encodeURIComponent(JSON.stringify(actus, null, 2)))) };
+      if (data.sha) payload.sha = data.sha;
+      return fetch(api, {
+        method: 'PUT',
+        headers: { 'Authorization': 'Bearer ' + jeton, 'Accept': 'application/vnd.github+json' },
+        body: JSON.stringify(payload)
+      });
+    })
+    .then(function(r) {
+      if (!r.ok) throw new Error('code ' + r.status);
+      alert('✓ Actualité supprimée. Elle disparaît du site dans 1 à 2 minutes.');
+      listerActus(jeton);
+    })
+    .catch(function(e) { alert('⚠️ Échec de la suppression : ' + e.message); });
+  }
+
+  // ═══ Publication (modifiée pour gérer l'édition) ═══
   document.getElementById('btn-publier').addEventListener('click', function() {
     var btn = this;
     var ok = document.getElementById('ok-msg');
@@ -329,7 +434,14 @@
         if (!Array.isArray(actus)) actus = [];
         ok.textContent = '⏳ Envoi de la nouvelle actualité...';
         if (imageUrl) nouvelle.image = imageUrl;
-        actus.unshift(nouvelle);
+        if (modeEdition >= 0 && actus[modeEdition]) {
+          // Mode édition : remplacer l'actu existante
+          var imgAvant = actus[modeEdition].image;
+          actus[modeEdition] = nouvelle;
+          if (!imageUrl && imgAvant) nouvelle.image = imgAvant;
+        } else {
+          actus.unshift(nouvelle);
+        }
         var payload = {
           message: 'Actu : ' + nouvelle.titre,
           content: btoa(unescape(encodeURIComponent(JSON.stringify(actus, null, 2))))
@@ -344,9 +456,9 @@
       })
       .then(function(r) {
         if (!r.ok) throw new Error('Écriture refusée — code ' + r.status);
-        btn.textContent = '✓ Publiée !';
+        btn.textContent = modeEdition >= 0 ? '✓ Modifiée !' : '✓ Publiée !';
         ok.textContent = '✓ Actualité publiée ! Elle apparaît sur le site dans 1 à 2 minutes (déploiement GitHub Pages). Rechargez ensuite la page d\'accueil.';
-        document.getElementById('f-titre').value = '';
+        modeEdition = -1; btnPublier.textContent = '📮 Publier l\'actualité'; listerActus(document.getElementById('f-jeton').value.trim()); document.getElementById('f-titre').value = '';
         document.getElementById('f-texte').value = '';
         document.getElementById('f-avant').checked = false;
         document.getElementById('f-image').value = '';
