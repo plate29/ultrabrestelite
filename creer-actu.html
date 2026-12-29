@@ -171,7 +171,7 @@
         sessionStorage.setItem("ube-admin-ok", "1");
         document.getElementById("porte-admin").style.display = "none";
         document.getElementById("contenu-admin").style.display = "block";
-    listerActus();
+    if (window.ubeChargerListe) window.ubeChargerListe();
       } else {
         echecsMdp++;
         dernierEchec = Date.now();
@@ -472,6 +472,13 @@
       btn.textContent = 'Publier l\'actualité';
     });
   });
+
+  // Exposer la fonction pour le bloc de la porte admin
+  window.ubeChargerListe = listerActus;
+  // Si déjà déverrouillé (session active), charger la liste immédiatement
+  if (sessionStorage.getItem("ube-admin-ok") === "1") {
+    listerActus();
+  }
 </script>
 
 <script>
