@@ -171,7 +171,7 @@
         sessionStorage.setItem("ube-admin-ok", "1");
         document.getElementById("porte-admin").style.display = "none";
         document.getElementById("contenu-admin").style.display = "block";
-    listerActus(document.getElementById("f-jeton").value.trim());
+    listerActus();
       } else {
         echecsMdp++;
         dernierEchec = Date.now();
@@ -239,11 +239,11 @@
   var modeEdition = -1;
   var btnPublier = document.getElementById('btn-publier');
 
-  function listerActus(jeton) {
+  function listerActus() {
     var zone = document.getElementById('liste-actus');
     zone.textContent = '⏳ Chargement de vos actualités...';
     fetch('https://api.github.com/repos/plate29/ultrabrestelite/contents/actus.json', {
-      headers: { 'Authorization': 'Bearer ' + jeton, 'Accept': 'application/vnd.github+json' }
+      headers: { 'Accept': 'application/vnd.github+json' }
     })
     .then(function(r) { return r.ok ? r.json() : { content: btoa('[]'), sha: null }; })
     .then(function(data) {
@@ -272,7 +272,7 @@
         var btnS = document.createElement('button');
         btnS.textContent = '🗑️';
         btnS.style.cssText = 'background:#fff; border:1px solid #e0c0c0; color:#c2410c; font-size:.8rem; padding:6px 10px; border-radius:8px; cursor:pointer;';
-        btnS.addEventListener('click', function() { supprimerActu(i, jeton); });
+        btnS.addEventListener('click', function() { var j = document.getElementById('f-jeton').value.trim(); if (!j) { alert('Entrez votre jeton GitHub dans le formulaire avant de supprimer.'); return; } supprimerActu(i, j); });
         div.appendChild(titre);
         div.appendChild(dateSpan);
         div.appendChild(btnM);
@@ -285,7 +285,7 @@
 
   function chargerPourEdition(index) {
     fetch('https://api.github.com/repos/plate29/ultrabrestelite/contents/actus.json', {
-      headers: { 'Authorization': 'Bearer ' + document.getElementById('f-jeton').value.trim(), 'Accept': 'application/vnd.github+json' }
+      headers: { 'Accept': 'application/vnd.github+json' }
     })
     .then(function(r) { return r.ok ? r.json() : { content: btoa('[]') }; })
     .then(function(data) {
@@ -458,7 +458,7 @@
         if (!r.ok) throw new Error('Écriture refusée — code ' + r.status);
         btn.textContent = modeEdition >= 0 ? '✓ Modifiée !' : '✓ Publiée !';
         ok.textContent = '✓ Actualité publiée ! Elle apparaît sur le site dans 1 à 2 minutes (déploiement GitHub Pages). Rechargez ensuite la page d\'accueil.';
-        modeEdition = -1; btnPublier.textContent = '📮 Publier l\'actualité'; listerActus(document.getElementById('f-jeton').value.trim()); document.getElementById('f-titre').value = '';
+        modeEdition = -1; btnPublier.textContent = '📮 Publier l\'actualité'; listerActus(); document.getElementById('f-titre').value = '';
         document.getElementById('f-texte').value = '';
         document.getElementById('f-avant').checked = false;
         document.getElementById('f-image').value = '';
