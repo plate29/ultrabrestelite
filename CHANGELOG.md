@@ -5,6 +5,13 @@ Chaque version correspond à un jalon fonctionnel ou de sécurité.
 
 ---
 
+## [1.4.1] — 30 décembre 2026 — Consentement RGPD au formulaire de contact
+
+### Ajouté
+- **Case de consentement obligatoire** (contact.html) : « En soumettant ce formulaire, j'accepte la politique de confidentialité » avec lien vers confidentialite.html, envoi bloqué tant que la case n'est pas cochée
+
+---
+
 ## [1.4.0] — 29 décembre 2026 — Interface admin complète
 
 ### Ajouté
