@@ -28,6 +28,10 @@
   }
   input:focus, textarea:focus { outline: 2px solid var(--accent); border-color: var(--accent); }
   textarea { min-height: 140px; resize: vertical; }
+  .consent { display: flex; align-items: flex-start; gap: 10px; margin-top: 24px; font-size: .88rem; color: var(--muted); }
+  .consent input[type="checkbox"] { width: 16px; height: 16px; margin-top: 4px; flex: none; accent-color: var(--accent); }
+  .consent label { display: inline; font-weight: 500; margin: 0; font-size: .88rem; cursor: pointer; }
+  .consent a { color: var(--accent-dark); font-weight: 700; }
   .btn {
     display: block; width: 100%; margin-top: 28px; padding: 14px; border: none;
     border-radius: 999px; background: var(--accent); color: #fff;
@@ -72,6 +76,11 @@
 
     <label for="message">Votre message *</label>
     <textarea id="message" required minlength="10" maxlength="2000" placeholder="Bonjour, je souhaite..."></textarea>
+
+    <div class="consent">
+      <input type="checkbox" id="consentement" required />
+      <label for="consentement">En soumettant ce formulaire, j'accepte la <a href="confidentialite.html">politique de confidentialité</a>.</label>
+    </div>
 
     <button type="submit" class="btn" id="btn-envoyer">Envoyer directement</button>
     <p id="retour"></p>
@@ -124,6 +133,8 @@
     if (nom.length < 2) { retour.className = 'err'; retour.textContent = '⚠️ Indiquez votre nom.'; return; }
     if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(courriel)) { retour.className = 'err'; retour.textContent = '⚠️ Adresse e-mail invalide.'; return; }
     if (message.length < 10) { retour.className = 'err'; retour.textContent = '⚠️ Votre message doit contenir au moins 10 caractères.'; return; }
+    // Consentement RGPD : acceptation obligatoire de la politique de confidentialité
+    if (!document.getElementById('consentement').checked) { retour.className = 'err'; retour.textContent = "⚠️ Merci d'accepter la politique de confidentialité pour envoyer votre message."; return; }
 
     // Anti-spam 4 : analyse du contenu
     var urls = (message.match(/https?:\/\/[^\s]+/gi) || []).length;
